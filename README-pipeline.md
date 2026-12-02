@@ -33,7 +33,7 @@ Build ─► Gate 4 SBOM + SCA ─────┼─► Gate 5 Підпис + п
 | 1. SAST | Semgrep 1.97 (`p/javascript`, `p/typescript`, `p/nodejsscan`) | `semgrep.json` |
 | 2. IaC і секрети | Trivy 0.58 (`config`, `fs --scanners secret`) | `trivy-iac.json`, `trivy-secrets.json` |
 | 3. Цілісність залежностей | `check_dependencies.py` | `deps-report.json` |
-| 4. SBOM і вразливості | Syft 1.18 (CycloneDX + SPDX), Grype 0.86, Trivy, EPSS (FIRST.org) | `sbom.*.json`, `grype.json`, `trivy-image.json`, `image-inventory.json` |
+| 4. SBOM і вразливості | Trivy (SBOM CycloneDX + SPDX), Syft 1.18 (контрольний SBOM), Grype 0.86, Trivy, EPSS (FIRST.org) | `sbom.*.json`, `grype.json`, `trivy-image.json`, `image-inventory.json` |
 | 5. Підпис і provenance | Cosign 2.4 keyless (Fulcio + Rekor), `actions/attest-build-provenance` (SLSA v1) | `signing.json` |
 | Рішення | OPA 0.70 | `decision.json` |
 

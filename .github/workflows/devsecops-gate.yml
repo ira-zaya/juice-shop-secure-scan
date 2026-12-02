@@ -155,22 +155,31 @@ jobs:
       - uses: actions/checkout@v4
       - uses: docker/login-action@v3
         with: { registry: ghcr.io, username: "${{ github.actor }}", password: "${{ secrets.GITHUB_TOKEN }}" }
-      - uses: anchore/sbom-action/download-syft@v0
+      # download-* actions do not put the binary on PATH; use outputs.cmd
+      - id: syft
+        uses: anchore/sbom-action/download-syft@v0
         with: { syft-version: "${{ env.SYFT_VERSION }}" }
-      - uses: anchore/scan-action/download-grype@v6
+      - id: grype
+        uses: anchore/scan-action/download-grype@v6
         with: { grype-version: "${{ env.GRYPE_VERSION }}" }
       - uses: aquasecurity/setup-trivy@81e514348e19b6112ce2a7e3ecbafe19c1e1f567 # v0.3.1
         with: { version: "${{ env.TRIVY_VERSION }}" }
+      # Canonical SBOM is produced by Trivy: Syft 1.18-1.57 silently drops npm
+      # packages whose package.json has "author" as an array (e.g. toposort-class),
+      # which the independent inventory detects as SBOM-002. Syft's SBOM is kept
+      # as a second-generator comparison artifact only.
       - name: Generate SBOM (CycloneDX 1.6 + SPDX 2.3)
         if: env.SCENARIO != 'no-sbom'
         run: |
-          syft "$REF" -o cyclonedx-json=sbom.cdx.json -o spdx-json=sbom.spdx.json
-          jq '.components|length' sbom.cdx.json
+          trivy image --format cyclonedx --output sbom.cdx.json "$REF"
+          trivy image --format spdx-json --output sbom.spdx.json "$REF"
+          "${{ steps.syft.outputs.cmd }}" "$REF" -o cyclonedx-json=sbom.syft.cdx.json
+          jq '.components|length' sbom.cdx.json sbom.syft.cdx.json
       - name: "Scenario S2: SBOM generation skipped"
         if: env.SCENARIO == 'no-sbom'
         run: echo "SBOM intentionally not produced"
       - name: Vulnerability scan (Grype)
-        run: grype "$REF" -o json --file grype.json
+        run: '"${{ steps.grype.outputs.cmd }}" "$REF" -o json --file grype.json'
       - name: Vulnerability scan (Trivy)
         run: trivy image --scanners vuln --format json --output trivy-image.json "$REF"
       - name: Independent package inventory (ground truth for SBOM coverage)
@@ -187,6 +196,7 @@ jobs:
           path: |
             sbom.cdx.json
             sbom.spdx.json
+            sbom.syft.cdx.json
             grype.json
             trivy-image.json
             image-inventory.json
