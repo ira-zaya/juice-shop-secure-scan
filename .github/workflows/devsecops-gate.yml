@@ -67,7 +67,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - uses: aquasecurity/setup-trivy@v0.2.2
+      - uses: aquasecurity/setup-trivy@81e514348e19b6112ce2a7e3ecbafe19c1e1f567 # v0.3.1
         with: { version: "${{ env.TRIVY_VERSION }}" }
       - name: IaC misconfiguration scan (Dockerfile, compose, k8s)
         run: trivy config --format json --output trivy-iac.json .
@@ -158,7 +158,7 @@ jobs:
         with: { syft-version: "${{ env.SYFT_VERSION }}" }
       - uses: anchore/scan-action/download-grype@v6
         with: { grype-version: "${{ env.GRYPE_VERSION }}" }
-      - uses: aquasecurity/setup-trivy@v0.2.2
+      - uses: aquasecurity/setup-trivy@81e514348e19b6112ce2a7e3ecbafe19c1e1f567 # v0.3.1
         with: { version: "${{ env.TRIVY_VERSION }}" }
       - name: Generate SBOM (CycloneDX 1.6 + SPDX 2.3)
         if: env.SCENARIO != 'no-sbom'
