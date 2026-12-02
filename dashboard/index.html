@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pipeline Issues Board</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a triage board for one pipeline run
+   IDEA an engineering datasheet / gate inspection sheet: one strip per security gate, stamped verdict
+   PICTURE the gate strip: 8 gate cells coloured by outcome with blocking/review counts, verdict stamp at its head
+   COLOUR white ground, black ink, cobalt title strip, red fail, amber review, green pass
+   TYPE Space Grotesk 600 + Inter
+   LAYOUT laptop: title strip, verdict + gate strip full width, issues list then findings tabs; phone: stacked, gates in 2 columns */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0d0f14,#e8ebf5);--mute:light-dark(#596070,#9aa3b8);--line:light-dark(#d9deea,#262c40);--zone:light-dark(#eef2ff,#121831);--cobalt:light-dark(#1240e0,#5b7cff);--fail:light-dark(#c8102e,#ff5a6e);--rev:light-dark(#b25e00,#ffb347);--ok:light-dark(#127a3e,#4fd18b);--failbg:light-dark(#fde8eb,#3a1219);--revbg:light-dark(#fff1de,#33240c);--okbg:light-dark(#e3f5ea,#0f2a1c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+h1,h2,h3,.disp{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.strip{background:var(--cobalt);color:#fff;padding-block:18px}
+.strip .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.strip h1{font-size:clamp(24px,3.2vw,34px);font-weight:600}
+.strip p{margin:2px 0 0;opacity:.85;font-size:14px}
+.drop{border:2px dashed rgba(255,255,255,.6);border-radius:8px;padding:10px 16px;cursor:pointer;font-weight:500;display:flex;gap:10px;align-items:center;min-height:44px}
+.drop:hover,.drop.over{background:rgba(255,255,255,.14)}
+.drop input{display:none}
+.src{font-size:13px;color:var(--mute);margin:0 0 14px}
+.src b{color:var(--ink);font-weight:600}
+.err{background:var(--failbg);color:var(--fail);padding:10px 14px;border-radius:6px;margin-bottom:14px}
+.head{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:20px;align-items:stretch}
+.stamp{border:3px solid currentColor;border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.stamp .disp{font-size:clamp(40px,5vw,56px);font-weight:600;text-transform:uppercase}
+.stamp small{font-size:14px;color:var(--ink)}
+.fail{color:var(--fail)}.review{color:var(--rev)}.pass{color:var(--ok)}
+.gates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.gate{border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;border:1px solid var(--line)}
+.gate b{font-family:"Space Grotesk";font-size:15px}
+.gate .n{font-family:"Space Grotesk";font-size:26px;font-weight:600;line-height:1.1}
+.gate span{font-size:13px;color:var(--mute)}
+.gate.g-fail{background:var(--failbg);border-color:transparent}.gate.g-fail .n{color:var(--fail)}
+.gate.g-review{background:var(--revbg);border-color:transparent}.gate.g-review .n{color:var(--rev)}
+.gate.g-pass .n{color:var(--ok)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:8px 20px;margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.kpis div{font-size:13px;color:var(--mute)}
+.kpis b{display:block;font-family:"Space Grotesk";font-size:22px;color:var(--ink);white-space:nowrap}
+h2{font-size:22px;margin-bottom:12px}
+.issues{display:grid;gap:6px}
+.iss{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:10px;align-items:baseline;padding:10px 12px;border-radius:6px;background:var(--zone)}
+.tag{font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.t-fail{background:var(--fail);color:#fff}.t-review{background:var(--rev);color:#fff}.t-warn{background:var(--mute);color:#fff}.t-ok{background:var(--ok);color:#fff}.t-mute{background:var(--line);color:var(--ink)}
+.rule{font-family:"Space Grotesk";font-weight:600;white-space:nowrap}
+.iss .msg{overflow-wrap:anywhere}
+.empty{color:var(--mute);padding:10px 0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tabs button{font:500 14px Inter,sans-serif;padding:8px 14px;min-height:40px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tools{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:10px}
+.tools input[type=search]{font:16px Inter,sans-serif;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:min(320px,100%)}
+.tools label{font-size:14px;display:flex;gap:6px;align-items:center}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-weight:600;color:var(--mute);border-bottom:2px solid var(--ink);padding:6px 8px;white-space:nowrap;cursor:default}
+th[data-k]{cursor:pointer}
+td{border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:top;overflow-wrap:anywhere}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;font-size:14px}
+.kv dt{color:var(--mute)}.kv dd{margin:0;overflow-wrap:anywhere}
+.hist tbody tr{cursor:pointer}.hist tbody tr:hover{background:var(--zone)}.hist tr.sel{background:var(--zone);box-shadow:inset 3px 0 0 var(--cobalt)}
+.src a{color:var(--cobalt)}
+.hist th:nth-child(n+4):nth-child(-n+7){text-align:right}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+@media(max-width:820px){.head{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.gates{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left}.iss{grid-template-columns:auto minmax(0,1fr)}.iss .msg{grid-column:1/-1}}
+</style>
+<header class="band strip"><div class="wrap">
+  <div><h1>Pipeline issues board</h1><p>What the DevSecOps gate found in one run, and what blocks the release</p></div>
+  <label class="drop" id="drop" tabindex="0">Drop audit-evidence.zip or JSON files here, or click to choose
+    <input type="file" id="file" multiple accept=".zip,.json"></label>
+</div></header>
+
+<main>
+<section class="band"><div class="wrap">
+  <div id="err" class="err" hidden></div>
+  <p class="src" id="src"></p>
+  <div class="head">
+    <div class="stamp" id="stamp"></div>
+    <div class="gates" id="gates"></div>
+  </div>
+  <div class="kpis" id="kpis"></div>
+</div></section>
+
+<section class="band" style="padding-top:0" id="histSec" hidden><div class="wrap">
+  <h2>Recent runs</h2>
+  <p class="note" style="margin:-6px 0 10px">Published automatically by the pipeline. Click a run to show it above.</p>
+  <div class="scroll"><table class="stack hist"><thead><tr><th>When (UTC)</th><th>Scenario</th><th>Decision</th><th>Blocking</th><th>Review</th><th>Vulns</th><th>Overhead</th><th>Commit</th></tr></thead><tbody id="hist"></tbody></table></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2 id="issH">Issues to fix</h2>
+  <div class="issues" id="issues"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Raw scanner findings</h2>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="panel"></div>
+  <p class="note">Thresholds used for colouring: CVSS &ge; 7.0 or EPSS &ge; 0.1 is high risk (policy/data.json). Status comes from decision.json: a finding that is high risk but absent from deny and review is covered by a waiver.</p>
+</div></section>
+</main>
+
+<script type="application/json" id="sample">
+{"input":{"evaluated_at":"2026-12-02T18:00:00Z","image":"ghcr.io/ira-zaya/juice-shop-secure-scan@sha256:abc123","scenario":"vulnerable-lib","reports":{"sast":true,"iac":true,"secrets":true,"dependencies":true,"vulnerabilities":true,"inventory":true},"vulnerabilities":[{"id":"CVE-2021-44228","aliases":["CVE-2021-44228"],"package":"org.apache.logging.log4j:log4j-core","version":"2.14.1","type":"node-pkg","severity":"CRITICAL","cvss":10.0,"cvss_basis":"cvss_v3","epss":0.97,"fix_available":true,"fixed_version":"2.15.0","sources":["grype","trivy"]},{"id":"CVE-2015-9235","aliases":["CVE-2015-9235"],"package":"jsonwebtoken","version":"0.4.0","type":"node-pkg","severity":"CRITICAL","cvss":9.8,"cvss_basis":"cvss_v3","epss":0.02,"fix_available":true,"fixed_version":"4.2.2","sources":["grype","trivy"]},{"id":"CVE-2023-26136","aliases":["CVE-2023-26136"],"package":"tough-cookie","version":"2.5.0","type":"node-pkg","severity":"MEDIUM","cvss":6.5,"cvss_basis":"cvss_v3","epss":0.003,"fix_available":true,"fixed_version":"4.1.3","sources":["grype","trivy"]},{"id":"GHSA-xxxx-1234","aliases":["GHSA-xxxx-1234"],"package":"sanitize-html","version":"1.4.2","type":"node-pkg","severity":"HIGH","cvss":7.5,"cvss_basis":"cvss_v3","epss":0.0,"fix_available":false,"fixed_version":"","sources":["grype","trivy"]},{"id":"CVE-2022-25883","aliases":["CVE-2022-25883"],"package":"semver","version":"5.7.1","type":"node-pkg","severity":"MEDIUM","cvss":5.3,"cvss_basis":"cvss_v3","epss":0.001,"fix_available":true,"fixed_version":"7.5.2","sources":["grype","trivy"]}],"epss_fetched":4,"sbom":{"formats":{"cyclonedx":true,"spdx":true},"coverage":1.0,"inventory_size":1243,"sbom_npm_components":1243,"cyclonedx_components":1301,"spdx_packages":1302,"missing":[]},"signing":{"signature_verified":true,"sbom_attestation_verified":true,"provenance_verified":true,"identity":"https://github.com/ira-zaya/juice-shop-secure-scan/.github/workflows/devsecops-gate.yml@refs/heads/master","issuer":"https://token.actions.githubusercontent.com"},"dependencies":{"projects":[{"project":".","lockfile_packages":1100,"direct_dependencies":80},{"project":"frontend","lockfile_packages":1500,"direct_dependencies":60}],"untrusted_registry":[],"internal_scope_public":[],"missing_integrity":[],"typosquat_suspects":[{"name":"loadash","similar_to":"lodash","distance":1,"project":"."}]},"sast":[{"rule":"javascript.sequelize.security.audit.sequelize-injection-express","severity":"ERROR","location":"routes/login.ts:34"},{"rule":"javascript.express.security.audit.xss.direct-response-write","severity":"WARNING","location":"routes/fileServer.ts:20"}],"iac":[{"id":"DS002","severity":"HIGH","target":"Dockerfile","title":"Image user should not be 'root'"}],"secrets":[{"id":"jwt-token:lib/insecurity.ts","rule":"jwt-token","severity":"MEDIUM","target":"lib/insecurity.ts:23"}]},"decision":{"decision":"fail","deny":["IAC-001: DS002 (HIGH) in Dockerfile: Image user should not be 'root'","SCA-001: CVE-2021-44228 in org.apache.logging.log4j:log4j-core@2.14.1 (CVSS 10.0, EPSS 0.970) has a fix in 2.15.0","SEC-001: hard-coded secret jwt-token in lib/insecurity.ts:23"],"metrics":{"deny_count":3,"high_risk_fixable":2,"high_risk_unfixable":1,"medium":2,"review_count":3,"sast_blocking":1,"sbom_coverage":1.0,"vulnerabilities_total":5},"review":["DEP-004: dependency 'loadash' is 1 edit(s) away from popular package 'lodash' (possible typosquatting)","SAST-001: 1 unwaived SAST findings of severity [\"ERROR\"] (first: javascript.sequelize.security.audit.sequelize-injection-express at routes/login.ts:34)","SCA-002: GHSA-xxxx-1234 in sanitize-html@1.4.2 (CVSS 7.5) has no fix yet, needs risk decision"],"warnings":[]}}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CVSS_T = 7.0, EPSS_T = 0.1;
+const GATES = [
+  {k:'SCA', name:'Vulnerabilities', tab:'vulns'},
+  {k:'SBOM', name:'SBOM', tab:'sbom'},
+  {k:'SIGN', name:'Signing', tab:'sign'},
+  {k:'DEP', name:'Dependencies', tab:'deps'},
+  {k:'SAST', name:'SAST', tab:'sast'},
+  {k:'IAC', name:'IaC', tab:'iac'},
+  {k:'SEC', name:'Secrets', tab:'secrets'},
+  {k:'RPT', name:'Reports present', tab:null},
+];
+let S = {input:null, decision:null, metrics:null, waivers:null, label:''};
+let RUNS = [], curRun = null;
+let tab = 'vulns', q = '', onlyHigh = false, sortK = 'cvss', sortDir = -1;
+
+const ruleOf = m => (m.match(/^([A-Z]+)-(\d+)/) || [])[0] || '';
+const prefixOf = m => ruleOf(m).split('-')[0];
+
+function classify(doc, name) {
+  if (!doc || typeof doc !== 'object') return;
+  if ('decision' in doc && ('deny' in doc || 'review' in doc)) S.decision = doc;
+  else if ('vulnerabilities' in doc && 'reports' in doc) S.input = doc;
+  else if ('jobs' in doc && 'overhead_s' in doc) S.metrics = doc;
+  else if (Array.isArray(doc.waivers)) S.waivers = doc.waivers;
+}
+
+async function loadFiles(files) {
+  const names = [], prev = S;
+  S = {input:null, decision:null, metrics:null, waivers:null, label:''};
+  try {
+    for (const f of files) {
+      if (/\.zip$/i.test(f.name)) {
+        if (!window.JSZip) throw new Error('Zip support did not load. Unzip the file and drop policy-input.json and decision.json instead.');
+        const z = await JSZip.loadAsync(f);
+        for (const e of Object.values(z.files)) {
+          if (e.dir || !/(policy-input|decision|metrics|waivers)\.json$/.test(e.name)) continue;
+          classify(JSON.parse(await e.async('string')), e.name);
+        }
+      } else if (/\.json$/i.test(f.name)) {
+        classify(JSON.parse(await f.text()), f.name);
+      }
+      names.push(f.name);
+    }
+    if (!S.input && !S.decision) throw new Error('No policy-input.json or decision.json found in ' + names.join(', ') + '. Download the "audit-evidence" artifact from the Actions run.');
+    S.label = names.join(', '); curRun = null; renderHist();
+    $('err').hidden = true;
+    render();
+  } catch (e) {
+    S = prev;
+    $('err').textContent = e.message; $('err').hidden = false;
+  }
+}
+
+function vulnStatus(v, d) {
+  const deny = d?.deny || [], rev = d?.review || [];
+  if (deny.some(m => m.startsWith('SCA-001: ' + v.id + ' in '))) return ['Blocking','t-fail'];
+  if (rev.some(m => m.startsWith('SCA-002: ' + v.id + ' in '))) return ['Review','t-review'];
+  const high = v.cvss >= CVSS_T || v.epss >= EPSS_T;
+  if (high && d) return ['Waived','t-mute'];
+  if (v.cvss >= 4) return ['Medium','t-mute'];
+  return ['Low','t-mute'];
+}
+
+function render() {
+  const I = S.input || {}, D = S.decision || {};
+  const dec = (D.decision || 'unknown').toLowerCase();
+  const scen = I.scenario ? ` · scenario <b>${esc(I.scenario)}</b>` : '';
+  const when = I.evaluated_at ? ` · evaluated ${esc(I.evaluated_at.replace('T',' ').replace('Z',' UTC'))}` : '';
+  const r = S.run;
+  const link = r ? ` · <a href="${esc(r.url)}">run ${esc(r.id)}</a>, commit <b>${esc(String(r.sha || '').slice(0, 7))}</b>` : '';
+  $('src').innerHTML = `Source: <b>${esc(S.label)}</b>${scen}${when}${link}`;
+  const deny = D.deny || [], rev = D.review || [], warn = D.warnings || [];
+  const label = {fail:'Fail', quarantine:'Quarantine', pass:'Pass'}[dec] || 'No decision';
+  const cls = dec === 'fail' ? 'fail' : dec === 'quarantine' ? 'review' : dec === 'pass' ? 'pass' : '';
+  const why = dec === 'fail' ? 'Release blocked. Image is not promoted.' : dec === 'quarantine' ? 'Image tagged quarantine, needs human triage.' : dec === 'pass' ? 'Image tagged release.' : 'decision.json was not loaded.';
+  $('stamp').className = 'stamp ' + cls;
+  $('stamp').innerHTML = `<span class="disp">${label}</span><small>${deny.length} blocking · ${rev.length} for review</small><small>${why}</small>`;
+
+  $('gates').innerHTML = GATES.map(g => {
+    const nd = deny.filter(m => prefixOf(m) === g.k).length, nr = rev.filter(m => prefixOf(m) === g.k).length;
+    const st = nd ? 'g-fail' : nr ? 'g-review' : 'g-pass';
+    const txt = nd ? `${nd} blocking${nr ? ', ' + nr + ' review' : ''}` : nr ? `${nr} for review` : 'clear';
+    return `<div class="gate ${st}"><b>${g.name}</b><div class="n">${nd + nr || '✓'}</div><span>${txt}</span></div>`;
+  }).join('');
+
+  const m = D.metrics || {}, sb = I.sbom || {}, mt = S.metrics;
+  const k = [
+    ['Vulnerabilities', m.vulnerabilities_total ?? (I.vulnerabilities || []).length],
+    ['High risk, fixable', m.high_risk_fixable ?? '–'],
+    ['High risk, no fix', m.high_risk_unfixable ?? '–'],
+    ['SBOM coverage', sb.coverage != null ? (sb.coverage * 100).toFixed(1) + '%' : '–'],
+    ['SAST findings', (I.sast || []).length],
+  ];
+  if (mt?.overhead_s != null) k.push(['Gate overhead', Math.round(mt.overhead_s) + ' s']);
+  $('kpis').innerHTML = k.map(([a, b]) => `<div>${esc(a)}<b>${esc(b)}</b></div>`).join('');
+
+  const rows = [...deny.map(x => ['Blocking','t-fail',x]), ...rev.map(x => ['Review','t-review',x]), ...warn.map(x => ['Warning','t-warn',x])];
+  $('issH').textContent = rows.length ? `Issues to fix (${rows.length})` : 'Issues to fix';
+  $('issues').innerHTML = rows.length ? rows.map(([t, c, x]) => {
+    const r = ruleOf(x), msg = r ? x.slice(r.length + 1).trim() : x;
+    return `<div class="iss"><span class="tag ${c}">${t}</span><span class="rule">${esc(r || '')}</span><span class="msg">${esc(msg)}</span></div>`;
+  }).join('') : `<p class="empty">${S.decision ? 'Nothing blocks or needs review in this run.' : 'Load decision.json to see the gate verdicts.'}</p>`;
+  renderTabs();
+}
+
+const TABS = [['vulns','Vulnerabilities',I=>(I.vulnerabilities||[]).length],['sast','SAST',I=>(I.sast||[]).length],['iac','IaC',I=>(I.iac||[]).length],['secrets','Secrets',I=>(I.secrets||[]).length],['deps','Dependencies',I=>{const d=I.dependencies||{};return ['untrusted_registry','internal_scope_public','missing_integrity','typosquat_suspects'].reduce((a,x)=>a+(d[x]||[]).length,0)}],['sbom','SBOM',null],['sign','Signing',null]];
+function renderTabs() {
+  const I = S.input || {};
+  $('tabs').innerHTML = TABS.map(([id, n, c]) => `<button role="tab" data-t="${id}" aria-selected="${id === tab}">${n}${c ? ' (' + c(I) + ')' : ''}</button>`).join('');
+  const P = $('panel');
+  if (!S.input) { P.innerHTML = '<p class="empty">Load policy-input.json (inside audit-evidence.zip) to see raw findings.</p>'; return; }
+  const table = (cols, rows) => rows.length ? `<div class="scroll"><table class="stack"><thead><tr>${cols.map(c => `<th${c[2] ? ` data-k="${c[2]}"` : ''}>${c[0]}${sortK === c[2] ? (sortDir < 0 ? ' ↓' : ' ↑') : ''}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((v, i) => `<td data-l="${cols[i][0]}"${cols[i][1] ? ' class="num"' : ''}>${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '<p class="empty">No findings.</p>';
+  const match = s => !q || s.toLowerCase().includes(q);
+  if (tab === 'vulns') {
+    let vs = (I.vulnerabilities || []).filter(v => match(`${v.id} ${v.package} ${v.version} ${(v.aliases || []).join(' ')}`));
+    if (onlyHigh) vs = vs.filter(v => v.cvss >= CVSS_T || v.epss >= EPSS_T);
+    vs = [...vs].sort((a, b) => { const x = a[sortK], y = b[sortK]; return (x > y ? 1 : x < y ? -1 : 0) * sortDir; });
+    P.innerHTML = `<div class="tools"><input type="search" id="q" placeholder="Filter by CVE or package" value="${esc(q)}"><label><input type="checkbox" id="hi" ${onlyHigh ? 'checked' : ''}> Only high risk</label><span class="note" style="margin:0">${vs.length} shown</span></div>` +
+      table([['ID',0,'id'],['Package',0,'package'],['Installed',0],['CVSS',1,'cvss'],['EPSS',1,'epss'],['Fixed in',0],['Status',0]], vs.map(v => {
+        const [s, c] = vulnStatus(v, S.decision);
+        return [esc(v.id), esc(v.package), esc(v.version), `<b class="${v.cvss >= CVSS_T ? 'fail' : ''}">${esc(v.cvss.toFixed(1))}</b>`, esc((v.epss ?? 0).toFixed(3)), v.fix_available ? esc(v.fixed_version) : '<span class="review">no fix</span>', `<span class="tag ${c}">${s}</span>`];
+      }));
+    $('q').oninput = e => { q = e.target.value.toLowerCase(); const p = e.target.selectionStart; renderTabs(); $('q').focus(); $('q').setSelectionRange(p, p); };
+    $('hi').onchange = e => { onlyHigh = e.target.checked; renderTabs(); };
+  } else if (tab === 'sast') {
+    P.innerHTML = table([['Rule'],['Severity'],['Location']], (I.sast || []).map(f => [esc(f.rule), `<span class="tag ${f.severity === 'ERROR' ? 't-review' : 't-mute'}">${esc(f.severity)}</span>`, esc(f.location)]));
+  } else if (tab === 'iac') {
+    P.innerHTML = table([['ID'],['Severity'],['File'],['Problem']], (I.iac || []).map(f => [esc(f.id), `<span class="tag ${/HIGH|CRITICAL/.test(f.severity) ? 't-fail' : 't-mute'}">${esc(f.severity)}</span>`, esc(f.target), esc(f.title)]));
+  } else if (tab === 'secrets') {
+    P.innerHTML = table([['Rule'],['Severity'],['Location']], (I.secrets || []).map(f => [esc(f.rule), esc(f.severity), esc(f.target)]));
+  } else if (tab === 'deps') {
+    const d = I.dependencies || {};
+    const rows = [
+      ...(d.untrusted_registry || []).map(p => ['DEP-001', 'Untrusted registry', esc(p.name), esc(p.host), esc(p.project)]),
+      ...(d.internal_scope_public || []).map(p => ['DEP-002', 'Internal name on public registry', esc(p.name), esc(p.host), esc(p.project)]),
+      ...(d.missing_integrity || []).map(p => ['DEP-003', 'No sha512 hash', esc(p.name + '@' + p.version), '', esc(p.project)]),
+      ...(d.typosquat_suspects || []).map(p => ['DEP-004', 'Possible typosquat', esc(p.name), 'looks like ' + esc(p.similar_to) + ' (distance ' + esc(p.distance) + ')', esc(p.project)]),
+    ];
+    const proj = (d.projects || []).map(p => `${esc(p.project === "." ? "backend (root)" : p.project)}: ${esc(p.lockfile_packages)} packages in lockfile, ${esc(p.direct_dependencies)} direct`).join(' · ');
+    P.innerHTML = table([['Rule'],['Problem'],['Package'],['Detail'],['Project']], rows) + (proj ? `<p class="note">${proj}</p>` : '');
+  } else if (tab === 'sbom') {
+    const s = I.sbom || {}, f = s.formats || {};
+    P.innerHTML = `<dl class="kv"><dt>CycloneDX</dt><dd>${f.cyclonedx ? 'present, ' + esc(s.cyclonedx_components) + ' components' : '<span class="fail">missing</span>'}</dd><dt>SPDX</dt><dd>${f.spdx ? 'present, ' + esc(s.spdx_packages) + ' packages' : '<span class="fail">missing</span>'}</dd><dt>Coverage</dt><dd>${esc(s.sbom_npm_components)} of ${esc(s.inventory_size)} image npm packages (${esc(((s.coverage || 0) * 100).toFixed(2))}%)</dd><dt>Missing from SBOM</dt><dd>${(s.missing || []).length ? (s.missing || []).map(esc).join(', ') : 'none'}</dd></dl>`;
+  } else if (tab === 'sign') {
+    const g = I.signing || {}, ok = b => b ? '<span class="pass">verified</span>' : '<span class="fail">missing or failed</span>';
+    P.innerHTML = `<dl class="kv"><dt>Cosign signature</dt><dd>${ok(g.signature_verified)}</dd><dt>SBOM attestation</dt><dd>${ok(g.sbom_attestation_verified)}</dd><dt>SLSA provenance</dt><dd>${ok(g.provenance_verified)}</dd><dt>Identity</dt><dd>${esc(g.identity || '–')}</dd><dt>Image</dt><dd>${esc(I.image || g.ref || '–')}</dd></dl>`;
+  }
+  P.querySelectorAll('th[data-k]').forEach(th => th.onclick = () => { const k = th.dataset.k; sortDir = sortK === k ? -sortDir : (k === 'cvss' || k === 'epss' ? -1 : 1); sortK = k; renderTabs(); });
+}
+
+$('tabs').onclick = e => { const b = e.target.closest('button'); if (b) { tab = b.dataset.t; renderTabs(); } };
+$('gates').onclick = e => { const el = e.target.closest('.gate'); if (!el) return; const g = GATES[[...el.parentNode.children].indexOf(el)]; if (g.tab) { tab = g.tab; renderTabs(); $('tabs').scrollIntoView({behavior:'smooth', block:'start'}); } };
+$('file').onchange = e => loadFiles([...e.target.files]);
+const dz = $('drop');
+['dragenter','dragover'].forEach(t => document.addEventListener(t, e => { e.preventDefault(); dz.classList.add('over'); }));
+['dragleave','drop'].forEach(t => document.addEventListener(t, e => { e.preventDefault(); if (t === 'drop' || !e.relatedTarget) dz.classList.remove('over'); }));
+document.addEventListener('drop', e => { if (e.dataTransfer?.files?.length) loadFiles([...e.dataTransfer.files]); });
+
+function renderHist() {
+  $('histSec').hidden = !RUNS.length;
+  $('hist').innerHTML = RUNS.map(r => {
+    const d = (r.decision || 'none').toLowerCase(), c = d === 'fail' ? 't-fail' : d === 'quarantine' ? 't-review' : d === 'pass' ? 't-ok' : 't-mute';
+    return `<tr data-id="${esc(r.id)}" class="${String(r.id) === String(curRun) ? 'sel' : ''}"><td data-l="When">${esc((r.created_at || '').replace('T', ' ').slice(0, 16))}</td><td data-l="Scenario">${esc(r.scenario || '–')}</td><td data-l="Decision"><span class="tag ${c}">${esc(d)}</span></td><td data-l="Blocking" class="num">${esc(r.deny_count ?? '–')}</td><td data-l="Review" class="num">${esc(r.review_count ?? '–')}</td><td data-l="Vulns" class="num">${esc(r.vulnerabilities ?? '–')}</td><td data-l="Overhead" class="num">${r.overhead_s != null ? esc(Math.round(r.overhead_s)) + ' s' : '–'}</td><td data-l="Commit">${esc(String(r.sha || '').slice(0, 7))}</td></tr>`;
+  }).join('');
+}
+async function openRun(id) {
+  try {
+    const res = await fetch(`runs/${encodeURIComponent(id)}.json`, {cache: 'no-store'});
+    if (!res.ok) throw new Error(`runs/${id}.json: HTTP ${res.status}`);
+    const d = await res.json();
+    S = {input: d.input, decision: d.decision, metrics: d.metrics, waivers: null, run: d.run, label: 'pipeline run'};
+    curRun = id; $('err').hidden = true;
+    try { history.replaceState(null, '', '#run-' + id); } catch (e) {}
+    render(); renderHist();
+  } catch (e) { $('err').textContent = 'Could not load run: ' + e.message; $('err').hidden = false; }
+}
+$('hist').onclick = e => { const tr = e.target.closest('tr[data-id]'); if (tr) openRun(tr.dataset.id); };
+function showSample() {
+  const sample = JSON.parse($('sample').textContent);
+  S = {input: sample.input, decision: sample.decision, metrics: null, waivers: null, label: 'built-in sample (vulnerable-lib run). Drop your own audit-evidence.zip to replace it'};
+  render();
+}
+(async () => {
+  try {
+    const res = await fetch('runs/index.json', {cache: 'no-store'});
+    if (res.ok) RUNS = (await res.json()).runs || [];
+  } catch (e) {}
+  if (!RUNS.length) return showSample();
+  const h = (location.hash.match(/^#run-(\d+)$/) || [])[1];
+  await openRun(h && RUNS.some(r => String(r.id) === h) ? h : RUNS[0].id);
+})();
+}
+</script>
+
+</html>

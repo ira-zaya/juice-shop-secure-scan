@@ -4,7 +4,7 @@
 #   Gate 2 IaC + secrets ────┤
 #   Gate 3 Dependencies ─────┤
 #   Build ─► Gate 4 SBOM+SCA ┼─► Gate 5 Sign+verify ─► Policy gate (OPA) ─► Promote (pass only)
-#                                                                      └─► Report (always)
+#                                                                      └─► Report (always) ─► Dashboard (GitHub Pages)
 #
 # Decision: pass -> image tagged :release, quarantine -> tagged :quarantine-<sha>,
 # fail -> workflow fails, image is never promoted.
@@ -360,3 +360,36 @@ jobs:
           path: |
             metrics.json
             jobs.json
+
+  # --------------------------------------------------------------- Dashboard
+  # Publishes the issues board to GitHub Pages with the evidence of the last
+  # 30 runs (every scenario). Needs Settings -> Pages -> Source: GitHub Actions.
+  # The Pages site is public: it shows Juice Shop findings, rule IDs and digests.
+  dashboard:
+    name: "Dashboard · publish issues board (GitHub Pages)"
+    runs-on: ubuntu-24.04
+    needs: [report]
+    if: ${{ always() && github.ref_name == github.event.repository.default_branch }}
+    permissions: { contents: read, actions: read, pages: write, id-token: write }
+    concurrency: { group: pages-dashboard, cancel-in-progress: false }
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect evidence of recent runs
+        env: { GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}" }
+        run: |
+          mkdir -p evidence
+          gh run list --workflow devsecops-gate.yml --limit 30 \
+            --json databaseId,headSha,headBranch,createdAt,url,event,conclusion > evidence/runs.json
+          for id in $(jq -r '.[].databaseId' evidence/runs.json); do
+            gh run download "$id" -n audit-evidence -D "evidence/$id/audit" 2>/dev/null || true
+            gh run download "$id" -p 'metrics-*' -D "evidence/$id/metrics" 2>/dev/null || true
+          done
+          python3 scripts/build_dashboard_data.py evidence --site site --dashboard dashboard/index.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site }
+      - id: deploy
+        uses: actions/deploy-pages@v4
