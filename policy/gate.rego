@@ -64,7 +64,7 @@ deny contains msg if {
 	high_risk(v)
 	v.fix_available
 	not active_waiver("vuln", v.id)
-	msg := sprintf("SCA-001: %s in %s@%s (CVSS %.1f, EPSS %.3f) has a fix in %s", [v.id, v.package, v.version, v.cvss, v.epss, v.fixed_version])
+	msg := sprintf("SCA-001: %s in %s@%s (CVSS %.1f, EPSS %.3f) has a fix in %s", [v.id, v["package"], v.version, v.cvss, v.epss, v.fixed_version])
 }
 
 review contains msg if {
@@ -72,7 +72,7 @@ review contains msg if {
 	high_risk(v)
 	not v.fix_available
 	not active_waiver("vuln", v.id)
-	msg := sprintf("SCA-002: %s in %s@%s (CVSS %.1f) has no fix yet, needs risk decision", [v.id, v.package, v.version, v.cvss])
+	msg := sprintf("SCA-002: %s in %s@%s (CVSS %.1f) has no fix yet, needs risk decision", [v.id, v["package"], v.version, v.cvss])
 }
 
 medium_count := count([v |
