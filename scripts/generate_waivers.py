@@ -1,0 +1,41 @@
+#!/usr/bin/env python3
+"""Create a risk-acceptance register (policy/waivers.json) from a baseline run.
+
+OWASP Juice Shop is vulnerable on purpose, so its unmodified baseline never
+passes the gate. To measure what each attack scenario adds, the baseline
+findings are recorded once as time-limited, owned risk acceptances. Anything
+introduced later (e.g. Log4Shell in scenario S1) is not covered and blocks.
+
+Usage:
+  generate_waivers.py policy-input.json --owner "secops" --days 90 \
+      --reason "Juice Shop intentional vulnerabilities (baseline)" > policy/waivers.json
+"""
+import argparse
+import datetime as dt
+import json
+from pathlib import Path
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("policy_input")
+    ap.add_argument("--owner", required=True)
+    ap.add_argument("--days", type=int, default=90)
+    ap.add_argument("--reason", required=True)
+    args = ap.parse_args()
+
+    inp = json.loads(Path(args.policy_input).read_text())
+    expires = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(days=args.days)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    items = set()
+    items |= {("vuln", v["id"]) for v in inp.get("vulnerabilities", [])}
+    items |= {("sast", f["rule"]) for f in inp.get("sast", [])}
+    items |= {("iac", m["id"]) for m in inp.get("iac", [])}
+    items |= {("secret", s["id"]) for s in inp.get("secrets", [])}
+    items |= {("typosquat", s["name"]) for s in inp.get("dependencies", {}).get("typosquat_suspects", [])}
+    waivers = [{"kind": k, "id": i, "owner": args.owner, "reason": args.reason, "expires": expires}
+               for k, i in sorted(items)]
+    print(json.dumps({"waivers": waivers}, indent=1))
+
+
+if __name__ == "__main__":
+    main()

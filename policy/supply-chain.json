@@ -1,0 +1,6 @@
+{
+  "allowed_registries": ["registry.npmjs.org"],
+  "public_registries": ["registry.npmjs.org", "registry.yarnpkg.com"],
+  "internal_scopes": ["@internal"],
+  "typosquat_allowlist": []
+}

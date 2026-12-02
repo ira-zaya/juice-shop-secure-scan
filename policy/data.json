@@ -1,0 +1,11 @@
+{
+  "config": {
+    "cvss_threshold": 7.0,
+    "epss_threshold": 0.1,
+    "max_medium": 50,
+    "sbom_formats": ["cyclonedx", "spdx"],
+    "sbom_coverage_min": 1.0,
+    "sast_blocking_severities": ["ERROR"],
+    "sast_max_blocking": 0
+  }
+}

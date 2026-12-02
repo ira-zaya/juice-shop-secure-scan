@@ -1,0 +1,351 @@
+# Secure CI/CD pipeline with security gates for OWASP Juice Shop.
+#
+#   Gate 1 SAST ─────────────┐
+#   Gate 2 IaC + secrets ────┤
+#   Gate 3 Dependencies ─────┤
+#   Build ─► Gate 4 SBOM+SCA ┼─► Gate 5 Sign+verify ─► Policy gate (OPA) ─► Promote (pass only)
+#                                                                      └─► Report (always)
+#
+# Decision: pass -> image tagged :release, quarantine -> tagged :quarantine-<sha>,
+# fail -> workflow fails, image is never promoted.
+#
+# Hardening note: for production, pin every `uses:` to a full commit SHA.
+
+name: DevSecOps supply-chain gate
+
+on:
+  push:
+    branches: [master, develop, main]
+  workflow_dispatch:
+    inputs:
+      scenario:
+        description: "Experiment scenario (Chapter 4)"
+        type: choice
+        options: [baseline, vulnerable-lib, no-sbom, unsigned, dep-confusion, typosquat]
+        default: baseline
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gate-${{ github.ref }}-${{ inputs.scenario || 'baseline' }}
+  cancel-in-progress: false
+
+env:
+  SCENARIO: ${{ inputs.scenario || 'baseline' }}
+  SYFT_VERSION: v1.18.1
+  GRYPE_VERSION: v0.86.1
+  TRIVY_VERSION: v0.58.1
+  COSIGN_VERSION: v2.4.1
+  OPA_VERSION: 0.70.0
+  SEMGREP_VERSION: 1.97.0
+  OIDC_ISSUER: https://token.actions.githubusercontent.com
+
+jobs:
+  # ------------------------------------------------------------------ Gate 1
+  sast:
+    name: "Gate 1 · SAST (Semgrep)"
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install --quiet "semgrep==${SEMGREP_VERSION}"
+      - name: Semgrep scan
+        run: |
+          semgrep scan --metrics=off --json --output semgrep.json \
+            --config p/javascript --config p/typescript --config p/nodejsscan \
+            --exclude 'frontend/src/assets' --exclude 'test' --exclude 'data/static' \
+          || [ -s semgrep.json ]
+          jq '{findings: (.results|length), errors: (.errors|length)}' semgrep.json
+      - uses: actions/upload-artifact@v4
+        with: { name: report-sast, path: semgrep.json }
+
+  # ------------------------------------------------------------------ Gate 2
+  iac-secrets:
+    name: "Gate 2 · IaC and secrets (Trivy)"
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aquasecurity/setup-trivy@v0.2.2
+        with: { version: "${{ env.TRIVY_VERSION }}" }
+      - name: IaC misconfiguration scan (Dockerfile, compose, k8s)
+        run: trivy config --format json --output trivy-iac.json .
+      - name: Hard-coded secrets scan
+        run: trivy fs --scanners secret --format json --output trivy-secrets.json .
+      - uses: actions/upload-artifact@v4
+        with: { name: report-iac, path: "trivy-*.json" }
+
+  # ------------------------------------------------------------------ Gate 3
+  dependencies:
+    name: "Gate 3 · Dependency integrity (confusion, typosquatting)"
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Resolve lockfiles without running install scripts
+        run: |
+          for dir in . frontend; do
+            if [ ! -f "$dir/package-lock.json" ]; then
+              npm install --prefix "$dir" --package-lock-only --ignore-scripts --no-audit --no-fund --package-lock=true
+            fi
+          done
+      - name: "Scenario S4/S5: inject supply-chain attack into manifest + lockfile (nothing is installed)"
+        if: env.SCENARIO == 'dep-confusion' || env.SCENARIO == 'typosquat'
+        run: |
+          mode=$([ "$SCENARIO" = dep-confusion ] && echo confusion || echo typosquat)
+          python3 scripts/scenarios/inject_supply_chain_attack.py --mode "$mode" --project .
+      - name: Check registries, integrity hashes, typosquatting
+        run: |
+          python3 scripts/check_dependencies.py --project . --project frontend \
+            --popular policy/popular-packages.txt --config policy/supply-chain.json \
+            --out deps-report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: report-deps
+          path: |
+            deps-report.json
+            package-lock.json
+
+  # ------------------------------------------------------------------- Build
+  build:
+    name: "Build · container image"
+    runs-on: ubuntu-24.04
+    permissions: { contents: read, packages: write }
+    outputs:
+      image: ${{ steps.img.outputs.name }}
+      digest: ${{ steps.build.outputs.digest }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: "Scenario S1: add Log4Shell-vulnerable library to the image"
+        if: env.SCENARIO == 'vulnerable-lib'
+        run: |
+          cat >> Dockerfile <<'EOF'
+          # EXPERIMENT S1 (Chapter 4): vulnerable library, CVE-2021-44228
+          ADD https://repo1.maven.org/maven2/org/apache/logging/log4j/log4j-core/2.14.1/log4j-core-2.14.1.jar /juice-shop/lib/log4j-core-2.14.1.jar
+          EOF
+          tail -3 Dockerfile
+      - id: img
+        run: echo "name=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with: { registry: ghcr.io, username: "${{ github.actor }}", password: "${{ secrets.GITHUB_TOKEN }}" }
+      - id: build
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          provenance: false
+          sbom: false
+          tags: ${{ steps.img.outputs.name }}:sha-${{ github.sha }}-${{ env.SCENARIO }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  # ------------------------------------------------------------------ Gate 4
+  sbom-scan:
+    name: "Gate 4 · SBOM and vulnerability scan (Syft, Grype, Trivy)"
+    runs-on: ubuntu-24.04
+    needs: build
+    permissions: { contents: read, packages: read }
+    env:
+      REF: ${{ needs.build.outputs.image }}@${{ needs.build.outputs.digest }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with: { registry: ghcr.io, username: "${{ github.actor }}", password: "${{ secrets.GITHUB_TOKEN }}" }
+      - uses: anchore/sbom-action/download-syft@v0
+        with: { syft-version: "${{ env.SYFT_VERSION }}" }
+      - uses: anchore/scan-action/download-grype@v6
+        with: { grype-version: "${{ env.GRYPE_VERSION }}" }
+      - uses: aquasecurity/setup-trivy@v0.2.2
+        with: { version: "${{ env.TRIVY_VERSION }}" }
+      - name: Generate SBOM (CycloneDX 1.6 + SPDX 2.3)
+        if: env.SCENARIO != 'no-sbom'
+        run: |
+          syft "$REF" -o cyclonedx-json=sbom.cdx.json -o spdx-json=sbom.spdx.json
+          jq '.components|length' sbom.cdx.json
+      - name: "Scenario S2: SBOM generation skipped"
+        if: env.SCENARIO == 'no-sbom'
+        run: echo "SBOM intentionally not produced"
+      - name: Vulnerability scan (Grype)
+        run: grype "$REF" -o json --file grype.json
+      - name: Vulnerability scan (Trivy)
+        run: trivy image --scanners vuln --format json --output trivy-image.json "$REF"
+      - name: Independent package inventory (ground truth for SBOM coverage)
+        run: |
+          docker pull -q "$REF"
+          cid=$(docker create "$REF")
+          docker cp "$cid:/juice-shop/node_modules" ./image-node_modules
+          docker rm "$cid"
+          python3 scripts/image_inventory.py ./image-node_modules --out image-inventory.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: report-sbom-scan
+          if-no-files-found: ignore
+          path: |
+            sbom.cdx.json
+            sbom.spdx.json
+            grype.json
+            trivy-image.json
+            image-inventory.json
+
+  # ------------------------------------------------------------------ Gate 5
+  sign:
+    name: "Gate 5 · Sign, attest, verify (Cosign keyless, SLSA provenance)"
+    runs-on: ubuntu-24.04
+    needs: [build, sbom-scan]
+    permissions: { contents: read, packages: write, id-token: write, attestations: write }
+    env:
+      IMAGE: ${{ needs.build.outputs.image }}
+      DIGEST: ${{ needs.build.outputs.digest }}
+      REF: ${{ needs.build.outputs.image }}@${{ needs.build.outputs.digest }}
+      IDENTITY: https://github.com/${{ github.workflow_ref }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: report-sbom-scan }
+      - uses: docker/login-action@v3
+        with: { registry: ghcr.io, username: "${{ github.actor }}", password: "${{ secrets.GITHUB_TOKEN }}" }
+      - uses: sigstore/cosign-installer@v3
+        with: { cosign-release: "${{ env.COSIGN_VERSION }}" }
+
+      - name: Keyless signature (Fulcio certificate + Rekor log entry)
+        if: env.SCENARIO != 'unsigned'
+        run: cosign sign --yes "$REF"
+      - name: SBOM attestation (in-toto, predicate CycloneDX)
+        if: env.SCENARIO != 'unsigned' && hashFiles('sbom.cdx.json') != ''
+        run: cosign attest --yes --type cyclonedx --predicate sbom.cdx.json "$REF"
+      - name: SLSA build provenance
+        if: env.SCENARIO != 'unsigned'
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-name: ${{ env.IMAGE }}
+          subject-digest: ${{ env.DIGEST }}
+          push-to-registry: true
+
+      - name: Verify as an independent consumer would
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          sig=false; att=false; prov=false
+          cosign verify --certificate-identity "$IDENTITY" --certificate-oidc-issuer "$OIDC_ISSUER" \
+            "$REF" > cosign-verify.json && sig=true
+          cosign verify-attestation --type cyclonedx --policy policy/cosign/sbom-attestation.rego \
+            --certificate-identity "$IDENTITY" --certificate-oidc-issuer "$OIDC_ISSUER" \
+            "$REF" > /dev/null && att=true
+          gh attestation verify "oci://$REF" --repo "$GITHUB_REPOSITORY" --format json \
+            > provenance-verify.json && prov=true
+          jq -n --argjson s "$sig" --argjson a "$att" --argjson p "$prov" \
+                --arg id "$IDENTITY" --arg iss "$OIDC_ISSUER" --arg ref "$REF" \
+            '{signature_verified:$s, sbom_attestation_verified:$a, provenance_verified:$p,
+              identity:$id, issuer:$iss, ref:$ref}' | tee signing.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: report-signing
+          if-no-files-found: ignore
+          path: |
+            signing.json
+            cosign-verify.json
+            provenance-verify.json
+
+  # ------------------------------------------------------------- Policy gate
+  policy-gate:
+    name: "Policy gate · OPA decision"
+    runs-on: ubuntu-24.04
+    needs: [sast, iac-secrets, dependencies, build, sbom-scan, sign]
+    if: ${{ !cancelled() }}
+    permissions: { contents: read, packages: write }
+    outputs:
+      decision: ${{ steps.eval.outputs.decision }}
+    env:
+      IMAGE: ${{ needs.build.outputs.image }}
+      REF: ${{ needs.build.outputs.image }}@${{ needs.build.outputs.digest }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: reports, pattern: "report-*", merge-multiple: true }
+      - uses: open-policy-agent/setup-opa@v2
+        with: { version: "${{ env.OPA_VERSION }}" }
+      - name: Policy unit tests
+        run: opa test policy/ -v
+      - name: Build policy input (fail-closed on missing reports)
+        run: python3 scripts/build_policy_input.py --reports reports --epss --image "$REF" --scenario "$SCENARIO" --out policy-input.json
+      - id: eval
+        name: Evaluate policy
+        run: |
+          opa eval --format raw -d policy/ -i policy-input.json 'data.devsecops.gate.result' > decision.json
+          d=$(jq -r .decision decision.json)
+          echo "decision=$d" >> "$GITHUB_OUTPUT"
+          jq '{decision, metrics, deny: (.deny|length), review: (.review|length)}' decision.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: audit-evidence
+          path: |
+            policy-input.json
+            decision.json
+            reports/
+      - uses: docker/login-action@v3
+        if: steps.eval.outputs.decision == 'quarantine'
+        with: { registry: ghcr.io, username: "${{ github.actor }}", password: "${{ secrets.GITHUB_TOKEN }}" }
+      - uses: docker/setup-buildx-action@v3
+        if: steps.eval.outputs.decision == 'quarantine'
+      - name: Quarantine the image (held back, not promoted)
+        if: steps.eval.outputs.decision == 'quarantine'
+        run: docker buildx imagetools create --tag "$IMAGE:quarantine-${GITHUB_SHA::12}" "$REF"
+      - name: Block release on fail
+        if: steps.eval.outputs.decision != 'pass' && steps.eval.outputs.decision != 'quarantine'
+        run: |
+          echo "::error::Security gate FAILED: $(jq -r '.deny|length' decision.json) violations"
+          jq -r '.deny[]' decision.json | head -40
+          exit 1
+
+  # ----------------------------------------------------------------- Promote
+  promote:
+    name: "Promote · release tag (pass only)"
+    runs-on: ubuntu-24.04
+    needs: [build, policy-gate]
+    if: needs.policy-gate.outputs.decision == 'pass'
+    permissions: { contents: read, packages: write }
+    env:
+      IMAGE: ${{ needs.build.outputs.image }}
+      REF: ${{ needs.build.outputs.image }}@${{ needs.build.outputs.digest }}
+      IDENTITY: https://github.com/${{ github.workflow_ref }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with: { registry: ghcr.io, username: "${{ github.actor }}", password: "${{ secrets.GITHUB_TOKEN }}" }
+      - uses: sigstore/cosign-installer@v3
+        with: { cosign-release: "${{ env.COSIGN_VERSION }}" }
+      - uses: docker/setup-buildx-action@v3
+      - name: Re-verify signature and SBOM attestation at the promotion point
+        run: |
+          cosign verify --certificate-identity "$IDENTITY" --certificate-oidc-issuer "$OIDC_ISSUER" "$REF" > /dev/null
+          cosign verify-attestation --type cyclonedx --policy policy/cosign/sbom-attestation.rego \
+            --certificate-identity "$IDENTITY" --certificate-oidc-issuer "$OIDC_ISSUER" "$REF" > /dev/null
+      - name: Tag as release (same digest, signatures stay valid)
+        run: docker buildx imagetools create --tag "$IMAGE:release" "$REF"
+
+  # ------------------------------------------------------------------ Report
+  report:
+    name: "Report · metrics and summary"
+    runs-on: ubuntu-24.04
+    needs: [policy-gate, promote]
+    if: ${{ always() }}
+    permissions: { contents: read, actions: read }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: { name: audit-evidence, path: evidence }
+      - name: Collect job timings and write summary
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs?per_page=100" > jobs.json
+          python3 scripts/pipeline_metrics.py jobs.json evidence/decision.json --out metrics.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: metrics-${{ env.SCENARIO }}
+          path: |
+            metrics.json
+            jobs.json
