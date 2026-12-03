@@ -19,12 +19,12 @@ body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-se
 h1,h2,h3,.disp{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
 .band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
-.strip{background:var(--cobalt);color:#fff;padding-block:18px}
+.strip{background:var(--bg);color:var(--ink);padding-block:18px;border-bottom:1px solid var(--line)}
 .strip .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
 .strip h1{font-size:clamp(24px,3.2vw,34px);font-weight:600}
-.strip p{margin:2px 0 0;opacity:.85;font-size:14px}
-.drop{border:2px dashed rgba(255,255,255,.6);border-radius:8px;padding:10px 16px;cursor:pointer;font-weight:500;display:flex;gap:10px;align-items:center;min-height:44px}
-.drop:hover,.drop.over{background:rgba(255,255,255,.14)}
+.strip p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.drop{border:2px dashed var(--line);border-radius:8px;padding:10px 16px;cursor:pointer;font-weight:500;display:flex;gap:10px;align-items:center;min-height:44px}
+.drop:hover,.drop.over{background:var(--zone)}
 .drop input{display:none}
 .src{font-size:13px;color:var(--mute);margin:0 0 14px}
 .src b{color:var(--ink);font-weight:600}
