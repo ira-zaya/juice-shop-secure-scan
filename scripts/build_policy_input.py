@@ -125,20 +125,21 @@ def merge_vulns(*streams):
 
 def enrich_epss(vulns):
     cves = sorted({v["id"] for v in vulns if v["id"].startswith("CVE-") and v["epss"] == 0.0})
-    scores = {}
+    scores, ok = {}, True
     for i in range(0, len(cves), 80):
         url = "https://api.first.org/data/v1/epss?cve=" + urllib.parse.quote(",".join(cves[i:i + 80]), safe=",")
         try:
             with urllib.request.urlopen(url, timeout=20) as r:
                 for row in json.load(r).get("data", []):
                     scores[row["cve"]] = float(row["epss"])
-        except Exception as e:  # EPSS is an enrichment; CVSS still applies without it
+        except Exception as e:  # fail closed: the gate puts the artifact in quarantine
             print(f"WARN: EPSS lookup failed: {e}", file=sys.stderr)
+            ok = False
             break
     for v in vulns:
         if v["id"] in scores:
             v["epss"] = round(scores[v["id"]], 5)
-    return len(scores)
+    return len(scores), ok
 
 
 # -------------------------------------------------------------- SBOM --
@@ -219,7 +220,10 @@ def main():
         "signing": "signing.json"}.items()}
 
     vulns = merge_vulns(from_grype(docs["grype"]), from_trivy(docs["trivy"]))
-    epss_fetched = enrich_epss(vulns) if args.epss else 0
+    epss_fetched, epss_status = 0, "not_requested"
+    if args.epss:
+        epss_fetched, ok = enrich_epss(vulns)
+        epss_status = "ok" if ok else "failed"
 
     inp = {
         "evaluated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -233,6 +237,7 @@ def main():
         },
         "vulnerabilities": vulns,
         "epss_fetched": epss_fetched,
+        "epss_status": epss_status,
         "sbom": sbom_section(docs["cdx"], docs["spdx"], docs["inventory"]),
         "signing": docs["signing"] or {},
         "dependencies": docs["dependencies"] or {},

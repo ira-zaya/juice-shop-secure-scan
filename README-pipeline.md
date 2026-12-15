@@ -17,7 +17,7 @@
 | `scripts/*.py` | Нормалізація звітів, перевірка залежностей, інвентаризація образу, метрики |
 | `scripts/scenarios/inject_supply_chain_attack.py` | Симуляція атак S4/S5 без встановлення пакетів |
 | `dashboard/index.html` | Дошка проблем (issues board): рішення, порушення за рубежами, сирі знахідки, історія запусків |
-| `scripts/build_dashboard_data.py` | Збирає дані останніх 30 запусків для GitHub Pages |
+| `scripts/build_dashboard_data.py` | Збирає дані останніх 30 запусків для дошки проблем (артефакт `issues-board`) |
 | `docs/ISO27001-mapping.md` | Матриця «правило → контроль ISO 27001 / NIST SSDF / SLSA → доказ» |
 
 ## Рубежі (Security Gates)
@@ -55,7 +55,7 @@ $$D = \begin{cases} \text{Fail}, & |\text{deny}| > 0 \\ \text{Quarantine}, & |\t
 
 Fail блокує конвеєр. Quarantine позначає образ тегом `quarantine-<sha>` і не просуває його. Pass додає тег `release` до того самого digest після повторної перевірки підпису. Відсутній звіт будь-якого сканера дає Fail (принцип fail-closed).
 
-Винятки (`waivers.json`) можуть покривати лише вразливості, SAST, IaC, секрети та підозри на Typosquatting. Підпис, provenance, SBOM і Dependency Confusion винятками не знімаються.
+Винятки (`waivers.json`) можуть покривати лише вразливості, SAST, IaC, секрети та підозри на Typosquatting. Кожен виняток прив'язано до конкретної знахідки: вразливість — до CVE, пакета й версії (`scope.package`, `scope.version`), SAST — до правила й файла (`scope.path`), IaC — до перевірки й файла (`scope.target`). Виняток без потрібних полів `scope` не діє і дає попередження `WAIVER-SCOPE`. Підпис, provenance, SBOM і Dependency Confusion винятками не знімаються.
 
 ## Запуск
 
@@ -100,13 +100,10 @@ $$\Delta t = T_{\text{gate}} - T_{\text{build}},$$
 
 Закріпіть кожну дію `uses:` за повним SHA коміту замість тегу. Компрометація `tj-actions/changed-files` у 2025 році показала, що теги дій GitHub є вектором атаки на ланцюг постачання самого конвеєра.
 
-## Дошка проблем (GitHub Pages)
+## Дошка проблем (артефакт)
 
-Завдання `dashboard` після кожного запуску на гілці за замовчуванням завантажує артефакти `audit-evidence` і `metrics-*` останніх 30 запусків (`gh run download`), формує `runs/index.json` і `runs/<id>.json` та публікує `dashboard/index.html` на GitHub Pages.
+Завдання `dashboard` після кожного запуску на гілці за замовчуванням завантажує артефакти `audit-evidence` і `metrics-*` останніх 30 запусків (`gh run download`), формує `runs/index.json` і `runs/<id>.json` разом з `dashboard/index.html` і зберігає їх як артефакт `issues-board`.
 
-1. **Settings → Pages → Build and deployment → Source: GitHub Actions** (один раз).
-2. Запустіть конвеєр. Адреса дошки з'явиться у підсумку завдання `dashboard`: `https://<користувач>.github.io/<репозиторій>/`.
+Дошку не публікують на GitHub Pages: на ній видно знахідки, розташування секретів і digest образу, а сайт Pages публічний. Артефакт доступний лише учасникам репозиторію, а завдання має лише дозволи `contents: read` і `actions: read`, без `id-token` і `pages`. Щоб переглянути дошку, завантажте артефакт `issues-board` і відкрийте `index.html` або перетягніть на `dashboard/index.html` завантажений `audit-evidence.zip`.
 
-Сайт GitHub Pages публічний: на ньому видно знахідки Juice Shop, ідентифікатори правил і digest образу. Артефакти GitHub Actions зберігаються 90 днів, старші запуски з дошки зникають.
-
-Без Pages дошку можна відкрити локально (`dashboard/index.html`) і перетягнути на неї завантажений `audit-evidence.zip`.
+Якщо Pages раніше вмикали, вимкніть сайт: **Settings → Pages → Unpublish site**.

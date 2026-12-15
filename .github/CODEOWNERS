@@ -1,0 +1,6 @@
+# Changes to the security policy, the waiver register and the pipeline
+# itself need approval of the security owner (branch protection: require
+# review from Code Owners on master).
+/policy/          @ira-zaya
+/.github/         @ira-zaya
+/scripts/         @ira-zaya

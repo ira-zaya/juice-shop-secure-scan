@@ -34,13 +34,38 @@ test_fixable_critical_fails if {
 }
 
 test_waived_critical_passes if {
-	w := [{"kind": "vuln", "id": "CVE-2021-44228", "owner": "secops", "reason": "test", "expires": "2027-01-01T00:00:00Z"}]
+	w := [{"kind": "vuln", "id": "CVE-2021-44228", "scope": {"package": "org.apache.logging.log4j:log4j-core", "version": "2.14.1"}, "owner": "secops", "reason": "test", "expires": "2027-01-01T00:00:00Z"}]
 	gate.decision == "pass" with input as object.union(clean, {"vulnerabilities": [log4shell]})
 		with data.waivers as w
 }
 
+test_waiver_for_other_version_does_not_apply if {
+	w := [{"kind": "vuln", "id": "CVE-2021-44228", "scope": {"package": "org.apache.logging.log4j:log4j-core", "version": "2.15.0"}, "owner": "secops", "reason": "test", "expires": "2027-01-01T00:00:00Z"}]
+	gate.decision == "fail" with input as object.union(clean, {"vulnerabilities": [log4shell]})
+		with data.waivers as w
+}
+
+test_waiver_without_scope_does_not_apply if {
+	w := [{"kind": "vuln", "id": "CVE-2021-44228", "owner": "secops", "reason": "test", "expires": "2027-01-01T00:00:00Z"}]
+	inp := object.union(clean, {"vulnerabilities": [log4shell]})
+	gate.decision == "fail" with input as inp with data.waivers as w
+	count(gate.warn) == 2 with input as inp with data.waivers as w
+}
+
+test_sast_waiver_bound_to_file if {
+	f := {"rule": "sequelize-injection", "severity": "ERROR", "location": "routes/search.ts:23"}
+	g := {"rule": "sequelize-injection", "severity": "ERROR", "location": "routes/login.ts:34"}
+	w := [{"kind": "sast", "id": "sequelize-injection", "scope": {"path": "routes/search.ts"}, "owner": "secops", "reason": "test", "expires": "2027-01-01T00:00:00Z"}]
+	gate.decision == "pass" with input as object.union(clean, {"sast": [f]}) with data.waivers as w
+	gate.decision == "quarantine" with input as object.union(clean, {"sast": [f, g]}) with data.waivers as w
+}
+
+test_epss_lookup_failure_quarantines if {
+	gate.decision == "quarantine" with input as object.union(clean, {"epss_status": "failed"})
+}
+
 test_expired_waiver_fails_and_warns if {
-	w := [{"kind": "vuln", "id": "CVE-2021-44228", "owner": "secops", "reason": "test", "expires": "2026-11-01T00:00:00Z"}]
+	w := [{"kind": "vuln", "id": "CVE-2021-44228", "scope": {"package": "org.apache.logging.log4j:log4j-core", "version": "2.14.1"}, "owner": "secops", "reason": "test", "expires": "2026-11-01T00:00:00Z"}]
 	inp := object.union(clean, {"vulnerabilities": [log4shell]})
 	gate.decision == "fail" with input as inp with data.waivers as w
 	count(gate.warn) == 1 with input as inp with data.waivers as w

@@ -29,11 +29,28 @@ now_ns := time.parse_rfc3339_ns(input.evaluated_at) if {
 # A waiver is a documented risk acceptance (ISO 27001 A.8.8 / risk treatment
 # plan) with an owner and a hard expiry date.
 
-active_waiver(kind, id) if {
+# A waiver is bound to the exact finding, not to a rule or CVE as a whole:
+#   vuln  -> CVE + package + version
+#   sast  -> rule + file
+#   iac   -> check ID + file
+#   secret, typosquat -> the ID already names the file / package
+required_scope := {"vuln": ["package", "version"], "sast": ["path"], "iac": ["target"], "secret": [], "typosquat": []}
+
+active_waiver(kind, id, scope) if {
 	some w in data.waivers
 	w.kind == kind
 	w.id == id
+	every k in required_scope[kind] {
+		object.get(w, ["scope", k], null) == scope[k]
+	}
 	time.parse_rfc3339_ns(w.expires) > now_ns
+}
+
+warn contains msg if {
+	some w in data.waivers
+	some k in required_scope[w.kind]
+	not w.scope[k]
+	msg := sprintf("WAIVER-SCOPE: %s %s has no '%s' and applies to nothing", [w.kind, w.id, k])
 }
 
 warn contains msg if {
@@ -51,6 +68,12 @@ deny contains msg if {
 	msg := sprintf("RPT-001: report '%s' is missing, the gate fails closed", [r])
 }
 
+# EPSS is part of the high-risk predicate: if the lookup failed, the EPSS
+# criterion was not evaluated and the artifact is held back (fail closed).
+review contains "RPT-002: EPSS lookup failed, the EPSS criterion was not evaluated" if {
+	input.epss_status == "failed"
+}
+
 # ------------------------------------------------------------ SCA / CVSS --
 vulns := object.get(input, "vulnerabilities", [])
 
@@ -63,7 +86,7 @@ deny contains msg if {
 	some v in vulns
 	high_risk(v)
 	v.fix_available
-	not active_waiver("vuln", v.id)
+	not active_waiver("vuln", v.id, {"package": v["package"], "version": v.version})
 	msg := sprintf("SCA-001: %s in %s@%s (CVSS %.1f, EPSS %.3f) has a fix in %s", [v.id, v["package"], v.version, v.cvss, v.epss, v.fixed_version])
 }
 
@@ -71,7 +94,7 @@ review contains msg if {
 	some v in vulns
 	high_risk(v)
 	not v.fix_available
-	not active_waiver("vuln", v.id)
+	not active_waiver("vuln", v.id, {"package": v["package"], "version": v.version})
 	msg := sprintf("SCA-002: %s in %s@%s (CVSS %.1f) has no fix yet, needs risk decision", [v.id, v["package"], v.version, v.cvss])
 }
 
@@ -79,7 +102,7 @@ medium_count := count([v |
 	some v in vulns
 	v.cvss >= 4.0
 	v.cvss < cfg.cvss_threshold
-	not active_waiver("vuln", v.id)
+	not active_waiver("vuln", v.id, {"package": v["package"], "version": v.version})
 ])
 
 review contains msg if {
@@ -132,7 +155,7 @@ deny contains msg if {
 
 review contains msg if {
 	some s in object.get(deps, "typosquat_suspects", [])
-	not active_waiver("typosquat", s.name)
+	not active_waiver("typosquat", s.name, {})
 	msg := sprintf("DEP-004: dependency '%s' is %d edit(s) away from popular package '%s' (possible typosquatting)", [s.name, s.distance, s.similar_to])
 }
 
@@ -140,7 +163,7 @@ review contains msg if {
 sast_blocking := [f |
 	some f in object.get(input, "sast", [])
 	f.severity in cfg.sast_blocking_severities
-	not active_waiver("sast", f.rule)
+	not active_waiver("sast", f.rule, {"path": split(f.location, ":")[0]})
 ]
 
 review contains msg if {
@@ -152,13 +175,13 @@ review contains msg if {
 deny contains msg if {
 	some m in object.get(input, "iac", [])
 	m.severity in {"HIGH", "CRITICAL"}
-	not active_waiver("iac", m.id)
+	not active_waiver("iac", m.id, {"target": m.target})
 	msg := sprintf("IAC-001: %s (%s) in %s: %s", [m.id, m.severity, m.target, m.title])
 }
 
 deny contains msg if {
 	some s in object.get(input, "secrets", [])
-	not active_waiver("secret", s.id)
+	not active_waiver("secret", s.id, {})
 	msg := sprintf("SEC-001: hard-coded secret %s in %s", [s.rule, s.target])
 }
 

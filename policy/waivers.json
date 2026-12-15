@@ -3,1220 +3,2758 @@
   {
    "kind": "iac",
    "id": "AWS-0017",
+   "scope": {
+    "target": "infrastructure/terraform/main.tf"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "iac",
+   "id": "AWS-0017",
+   "scope": {
+    "target": "terraform/main.tf"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "iac",
    "id": "AWS-0037",
+   "scope": {
+    "target": "data/static/codefixes/iacLeakedKeyChallenge_1.tf"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "iac",
+   "id": "AWS-0037",
+   "scope": {
+    "target": "data/static/codefixes/iacLeakedKeyChallenge_2.tf"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "iac",
+   "id": "AWS-0037",
+   "scope": {
+    "target": "data/static/codefixes/iacLeakedKeyChallenge_3_correct.tf"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "iac",
    "id": "AWS-0052",
+   "scope": {
+    "target": "data/static/codefixes/iacLeakedKeyChallenge_1.tf"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "iac",
+   "id": "AWS-0052",
+   "scope": {
+    "target": "data/static/codefixes/iacLeakedKeyChallenge_2.tf"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "iac",
+   "id": "AWS-0052",
+   "scope": {
+    "target": "data/static/codefixes/iacLeakedKeyChallenge_3_correct.tf"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "iac",
+   "id": "AWS-0052",
+   "scope": {
+    "target": "infrastructure/terraform/networking.tf"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "iac",
+   "id": "AWS-0052",
+   "scope": {
+    "target": "terraform/networking.tf"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "iac",
    "id": "AWS-0053",
+   "scope": {
+    "target": "data/static/codefixes/iacLeakedKeyChallenge_1.tf"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "iac",
+   "id": "AWS-0053",
+   "scope": {
+    "target": "data/static/codefixes/iacLeakedKeyChallenge_2.tf"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "iac",
+   "id": "AWS-0053",
+   "scope": {
+    "target": "data/static/codefixes/iacLeakedKeyChallenge_3_correct.tf"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "iac",
+   "id": "AWS-0053",
+   "scope": {
+    "target": "infrastructure/terraform/networking.tf"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "iac",
+   "id": "AWS-0053",
+   "scope": {
+    "target": "terraform/networking.tf"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "iac",
    "id": "AWS-0054",
+   "scope": {
+    "target": "data/static/codefixes/iacLeakedKeyChallenge_1.tf"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "iac",
+   "id": "AWS-0054",
+   "scope": {
+    "target": "data/static/codefixes/iacLeakedKeyChallenge_2.tf"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "iac",
+   "id": "AWS-0054",
+   "scope": {
+    "target": "data/static/codefixes/iacLeakedKeyChallenge_3_correct.tf"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "iac",
+   "id": "AWS-0054",
+   "scope": {
+    "target": "infrastructure/terraform/networking.tf"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "iac",
+   "id": "AWS-0054",
+   "scope": {
+    "target": "terraform/networking.tf"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "iac",
    "id": "AWS-0104",
+   "scope": {
+    "target": "data/static/codefixes/iacLeakedKeyChallenge_1.tf"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "iac",
+   "id": "AWS-0104",
+   "scope": {
+    "target": "data/static/codefixes/iacLeakedKeyChallenge_2.tf"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "iac",
+   "id": "AWS-0104",
+   "scope": {
+    "target": "data/static/codefixes/iacLeakedKeyChallenge_3_correct.tf"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "iac",
+   "id": "AWS-0104",
+   "scope": {
+    "target": "infrastructure/terraform/networking.tf"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "iac",
+   "id": "AWS-0104",
+   "scope": {
+    "target": "terraform/networking.tf"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "iac",
    "id": "AWS-0124",
+   "scope": {
+    "target": "data/static/codefixes/iacLeakedKeyChallenge_1.tf"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "iac",
+   "id": "AWS-0124",
+   "scope": {
+    "target": "data/static/codefixes/iacLeakedKeyChallenge_2.tf"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "iac",
+   "id": "AWS-0124",
+   "scope": {
+    "target": "data/static/codefixes/iacLeakedKeyChallenge_3_correct.tf"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "iac",
+   "id": "AWS-0124",
+   "scope": {
+    "target": "infrastructure/terraform/networking.tf"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "iac",
+   "id": "AWS-0124",
+   "scope": {
+    "target": "terraform/networking.tf"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "iac",
    "id": "AWS-0164",
+   "scope": {
+    "target": "data/static/codefixes/iacLeakedKeyChallenge_1.tf"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "iac",
+   "id": "AWS-0164",
+   "scope": {
+    "target": "data/static/codefixes/iacLeakedKeyChallenge_2.tf"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "iac",
+   "id": "AWS-0164",
+   "scope": {
+    "target": "data/static/codefixes/iacLeakedKeyChallenge_3_correct.tf"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "iac",
+   "id": "AWS-0164",
+   "scope": {
+    "target": "infrastructure/terraform/networking.tf"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "iac",
+   "id": "AWS-0164",
+   "scope": {
+    "target": "terraform/networking.tf"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "iac",
    "id": "AWS-0178",
+   "scope": {
+    "target": "data/static/codefixes/iacLeakedKeyChallenge_1.tf"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "iac",
+   "id": "AWS-0178",
+   "scope": {
+    "target": "data/static/codefixes/iacLeakedKeyChallenge_2.tf"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "iac",
+   "id": "AWS-0178",
+   "scope": {
+    "target": "data/static/codefixes/iacLeakedKeyChallenge_3_correct.tf"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "iac",
+   "id": "AWS-0178",
+   "scope": {
+    "target": "infrastructure/terraform/networking.tf"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "iac",
+   "id": "AWS-0178",
+   "scope": {
+    "target": "terraform/networking.tf"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "iac",
    "id": "DS-0001",
+   "scope": {
+    "target": "Dockerfile"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "iac",
+   "id": "DS-0001",
+   "scope": {
+    "target": "test/smoke/Dockerfile"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "iac",
    "id": "DS-0002",
+   "scope": {
+    "target": "test/smoke/Dockerfile"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "iac",
    "id": "DS-0025",
+   "scope": {
+    "target": "test/smoke/Dockerfile"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "iac",
    "id": "DS-0026",
+   "scope": {
+    "target": "Dockerfile"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "iac",
+   "id": "DS-0026",
+   "scope": {
+    "target": "infrastructure/Dockerfile"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "iac",
+   "id": "DS-0026",
+   "scope": {
+    "target": "test/smoke/Dockerfile"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "sast",
    "id": "ajinabraham.njsscan.crypto.crypto_node.node_insecure_random_generator",
+   "scope": {
+    "path": "data/datacreator.ts"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "sast",
+   "id": "ajinabraham.njsscan.crypto.crypto_node.node_insecure_random_generator",
+   "scope": {
+    "path": "frontend/src/app/Services/conversation-storage.service.ts"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "sast",
+   "id": "ajinabraham.njsscan.crypto.crypto_node.node_insecure_random_generator",
+   "scope": {
+    "path": "frontend/src/app/chatbot/chat-welcome-screen/chat-welcome-screen.component.ts"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "sast",
+   "id": "ajinabraham.njsscan.crypto.crypto_node.node_insecure_random_generator",
+   "scope": {
+    "path": "frontend/src/app/coding-challenge-page/components/coding-challenge-fix-it/coding-challenge-fix-it.component.ts"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "sast",
+   "id": "ajinabraham.njsscan.crypto.crypto_node.node_insecure_random_generator",
+   "scope": {
+    "path": "lib/insecurity.ts"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "sast",
+   "id": "ajinabraham.njsscan.crypto.crypto_node.node_insecure_random_generator",
+   "scope": {
+    "path": "routes/captcha.ts"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "sast",
    "id": "ajinabraham.njsscan.crypto.crypto_node.node_md5",
+   "scope": {
+    "path": "lib/insecurity.ts"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "sast",
+   "id": "ajinabraham.njsscan.crypto.crypto_node.node_md5",
+   "scope": {
+    "path": "scripts/package.mjs"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "sast",
    "id": "ajinabraham.njsscan.crypto.timing_attack_node.node_timing_attack",
+   "scope": {
+    "path": "routes/changePassword.ts"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "sast",
    "id": "ajinabraham.njsscan.database.nosql_find_injection.node_nosqli_injection",
+   "scope": {
+    "path": "routes/address.ts"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "sast",
+   "id": "ajinabraham.njsscan.database.nosql_find_injection.node_nosqli_injection",
+   "scope": {
+    "path": "routes/basket.ts"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "sast",
+   "id": "ajinabraham.njsscan.database.nosql_find_injection.node_nosqli_injection",
+   "scope": {
+    "path": "routes/basketItems.ts"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "sast",
+   "id": "ajinabraham.njsscan.database.nosql_find_injection.node_nosqli_injection",
+   "scope": {
+    "path": "routes/captcha.ts"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "sast",
+   "id": "ajinabraham.njsscan.database.nosql_find_injection.node_nosqli_injection",
+   "scope": {
+    "path": "routes/dataErasure.ts"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "sast",
+   "id": "ajinabraham.njsscan.database.nosql_find_injection.node_nosqli_injection",
+   "scope": {
+    "path": "routes/delivery.ts"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "sast",
+   "id": "ajinabraham.njsscan.database.nosql_find_injection.node_nosqli_injection",
+   "scope": {
+    "path": "routes/deluxe.ts"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "sast",
+   "id": "ajinabraham.njsscan.database.nosql_find_injection.node_nosqli_injection",
+   "scope": {
+    "path": "routes/likeProductReviews.ts"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "sast",
+   "id": "ajinabraham.njsscan.database.nosql_find_injection.node_nosqli_injection",
+   "scope": {
+    "path": "routes/order.ts"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "sast",
+   "id": "ajinabraham.njsscan.database.nosql_find_injection.node_nosqli_injection",
+   "scope": {
+    "path": "routes/passkey.ts"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "sast",
+   "id": "ajinabraham.njsscan.database.nosql_find_injection.node_nosqli_injection",
+   "scope": {
+    "path": "routes/payment.ts"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "sast",
+   "id": "ajinabraham.njsscan.database.nosql_find_injection.node_nosqli_injection",
+   "scope": {
+    "path": "routes/wallet.ts"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "sast",
    "id": "ajinabraham.njsscan.database.nosql_injection.node_nosqli_js_injection",
+   "scope": {
+    "path": "routes/showProductReviews.ts"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "sast",
+   "id": "ajinabraham.njsscan.database.nosql_injection.node_nosqli_js_injection",
+   "scope": {
+    "path": "routes/trackOrder.ts"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "sast",
    "id": "ajinabraham.njsscan.generic.error_disclosure.generic_error_disclosure",
+   "scope": {
+    "path": "rsn/rsnUtil.ts"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "sast",
    "id": "ajinabraham.njsscan.generic.hardcoded_secrets.node_password",
+   "scope": {
+    "path": "frontend/src/app/login/login.component.ts"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "sast",
+   "id": "ajinabraham.njsscan.generic.hardcoded_secrets.node_password",
+   "scope": {
+    "path": "frontend/src/app/manage-passkeys/manage-passkeys.component.spec.ts"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "sast",
    "id": "ajinabraham.njsscan.generic.hardcoded_secrets.node_username",
+   "scope": {
+    "path": "data/datacreator.ts"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "sast",
+   "id": "ajinabraham.njsscan.generic.hardcoded_secrets.node_username",
+   "scope": {
+    "path": "frontend/src/app/login/login.component.ts"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "sast",
+   "id": "ajinabraham.njsscan.generic.hardcoded_secrets.node_username",
+   "scope": {
+    "path": "frontend/src/app/navbar/navbar.component.spec.ts"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "sast",
+   "id": "ajinabraham.njsscan.generic.hardcoded_secrets.node_username",
+   "scope": {
+    "path": "frontend/src/app/purchase-basket/purchase-basket.component.ts"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "sast",
+   "id": "ajinabraham.njsscan.generic.hardcoded_secrets.node_username",
+   "scope": {
+    "path": "frontend/src/app/sidenav/sidenav.component.spec.ts"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "sast",
    "id": "ajinabraham.njsscan.generic.logic_bypass.node_logic_bypass",
+   "scope": {
+    "path": "routes/verify.ts"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "sast",
    "id": "ajinabraham.njsscan.good.good_helmet_checks.helmet_header_frame_guard",
+   "scope": {
+    "path": "server.ts"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "sast",
    "id": "ajinabraham.njsscan.good.good_helmet_checks.helmet_header_nosniff",
+   "scope": {
+    "path": "server.ts"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "sast",
    "id": "ajinabraham.njsscan.good.good_helmet_checks.helmet_header_x_powered_by",
+   "scope": {
+    "path": "server.ts"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "sast",
    "id": "ajinabraham.njsscan.headers.header_cors_star.express_cors",
+   "scope": {
+    "path": "server.ts"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "sast",
    "id": "ajinabraham.njsscan.headers.header_cors_star.generic_cors",
+   "scope": {
+    "path": "server.ts"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "sast",
    "id": "ajinabraham.njsscan.xss.xss_node.express_xss",
+   "scope": {
+    "path": "routes/userProfile.ts"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "sast",
    "id": "javascript.express.security.audit.express-check-directory-listing.express-check-directory-listing",
+   "scope": {
+    "path": "server.ts"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "sast",
    "id": "javascript.express.security.audit.express-open-redirect.express-open-redirect",
+   "scope": {
+    "path": "routes/redirect.ts"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "sast",
    "id": "javascript.express.security.audit.express-res-sendfile.express-res-sendfile",
+   "scope": {
+    "path": "routes/fileServer.ts"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "sast",
+   "id": "javascript.express.security.audit.express-res-sendfile.express-res-sendfile",
+   "scope": {
+    "path": "routes/keyServer.ts"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "sast",
+   "id": "javascript.express.security.audit.express-res-sendfile.express-res-sendfile",
+   "scope": {
+    "path": "routes/logfileServer.ts"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "sast",
+   "id": "javascript.express.security.audit.express-res-sendfile.express-res-sendfile",
+   "scope": {
+    "path": "routes/quarantineServer.ts"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "sast",
    "id": "javascript.jsonwebtoken.security.jwt-hardcode.hardcoded-jwt-secret",
+   "scope": {
+    "path": "lib/insecurity.ts"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "sast",
    "id": "javascript.lang.security.audit.code-string-concat.code-string-concat",
+   "scope": {
+    "path": "routes/userProfile.ts"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "sast",
    "id": "javascript.sequelize.security.audit.sequelize-injection-express.express-sequelize-injection",
+   "scope": {
+    "path": "routes/login.ts"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "sast",
+   "id": "javascript.sequelize.security.audit.sequelize-injection-express.express-sequelize-injection",
+   "scope": {
+    "path": "routes/search.ts"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "secret",
    "id": "jwt-token:frontend/src/app/app.guard.spec.ts",
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "secret",
    "id": "jwt-token:frontend/src/app/last-login-ip/last-login-ip.component.spec.ts",
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "secret",
    "id": "private-key:infrastructure/terraform/networking.tf",
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "secret",
    "id": "private-key:lib/insecurity.ts",
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "secret",
    "id": "private-key:terraform/networking.tf",
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2010-4756",
+   "scope": {
+    "package": "libc6",
+    "version": "2.41-12+deb13u6"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2015-9235",
+   "scope": {
+    "package": "jsonwebtoken",
+    "version": "0.1.0"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "vuln",
+   "id": "CVE-2015-9235",
+   "scope": {
+    "package": "jsonwebtoken",
+    "version": "0.4.0"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2016-1000223",
+   "scope": {
+    "package": "jws",
+    "version": "0.2.6"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2016-1000237",
+   "scope": {
+    "package": "sanitize-html",
+    "version": "1.4.2"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2016-4055",
+   "scope": {
+    "package": "moment",
+    "version": "2.0.0"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2017-16016",
+   "scope": {
+    "package": "sanitize-html",
+    "version": "1.4.2"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2017-18214",
+   "scope": {
+    "package": "moment",
+    "version": "2.0.0"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2018-16487",
+   "scope": {
+    "package": "lodash",
+    "version": "2.4.2"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2018-20796",
+   "scope": {
+    "package": "libc6",
+    "version": "2.41-12+deb13u6"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2018-3721",
+   "scope": {
+    "package": "lodash",
+    "version": "2.4.2"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2019-1010022",
+   "scope": {
+    "package": "libc6",
+    "version": "2.41-12+deb13u6"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2019-1010023",
+   "scope": {
+    "package": "libc6",
+    "version": "2.41-12+deb13u6"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2019-1010024",
+   "scope": {
+    "package": "libc6",
+    "version": "2.41-12+deb13u6"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2019-1010025",
+   "scope": {
+    "package": "libc6",
+    "version": "2.41-12+deb13u6"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2019-10744",
+   "scope": {
+    "package": "lodash",
+    "version": "2.4.2"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2019-25225",
+   "scope": {
+    "package": "sanitize-html",
+    "version": "1.4.2"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2019-9192",
+   "scope": {
+    "package": "libc6",
+    "version": "2.41-12+deb13u6"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2020-15084",
+   "scope": {
+    "package": "express-jwt",
+    "version": "0.1.3"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2021-23337",
+   "scope": {
+    "package": "lodash",
+    "version": "2.4.2"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2021-23771",
+   "scope": {
+    "package": "notevil",
+    "version": "1.3.3"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2021-26539",
+   "scope": {
+    "package": "sanitize-html",
+    "version": "1.4.2"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2021-26540",
+   "scope": {
+    "package": "sanitize-html",
+    "version": "1.4.2"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2021-32822",
+   "scope": {
+    "package": "hbs",
+    "version": "4.2.1"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2022-23539",
+   "scope": {
+    "package": "jsonwebtoken",
+    "version": "0.1.0"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "vuln",
+   "id": "CVE-2022-23539",
+   "scope": {
+    "package": "jsonwebtoken",
+    "version": "0.4.0"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2022-23540",
+   "scope": {
+    "package": "jsonwebtoken",
+    "version": "0.1.0"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "vuln",
+   "id": "CVE-2022-23540",
+   "scope": {
+    "package": "jsonwebtoken",
+    "version": "0.4.0"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2022-23541",
+   "scope": {
+    "package": "jsonwebtoken",
+    "version": "0.1.0"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "vuln",
+   "id": "CVE-2022-23541",
+   "scope": {
+    "package": "jsonwebtoken",
+    "version": "0.4.0"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2022-24785",
+   "scope": {
+    "package": "moment",
+    "version": "2.0.0"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2022-25887",
+   "scope": {
+    "package": "sanitize-html",
+    "version": "1.4.2"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2023-46233",
+   "scope": {
+    "package": "crypto-js",
+    "version": "3.3.0"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2024-21501",
+   "scope": {
+    "package": "sanitize-html",
+    "version": "1.4.2"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2025-15281",
+   "scope": {
+    "package": "libc6",
+    "version": "2.41-12+deb13u6"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2025-57349",
+   "scope": {
+    "package": "messageformat",
+    "version": "2.3.0"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2025-65945",
+   "scope": {
+    "package": "jws",
+    "version": "0.2.6"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-0861",
+   "scope": {
+    "package": "libc6",
+    "version": "2.41-12+deb13u6"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-0915",
+   "scope": {
+    "package": "libc6",
+    "version": "2.41-12+deb13u6"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-101910",
+   "scope": {
+    "package": "ip-address",
+    "version": "10.4.0"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-101911",
+   "scope": {
+    "package": "ip-address",
+    "version": "10.4.0"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-101912",
+   "scope": {
+    "package": "ip-address",
+    "version": "10.4.0"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-101913",
+   "scope": {
+    "package": "ip-address",
+    "version": "10.4.0"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-102010",
+   "scope": {
+    "package": "gcc-14-base",
+    "version": "14.2.0-19"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "vuln",
+   "id": "CVE-2026-102010",
+   "scope": {
+    "package": "libgcc-s1",
+    "version": "14.2.0-19"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "vuln",
+   "id": "CVE-2026-102010",
+   "scope": {
+    "package": "libgomp1",
+    "version": "14.2.0-19"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "vuln",
+   "id": "CVE-2026-102010",
+   "scope": {
+    "package": "libstdc++6",
+    "version": "14.2.0-19"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-102276",
+   "scope": {
+    "package": "brace-expansion",
+    "version": "1.1.18"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-102277",
+   "scope": {
+    "package": "brace-expansion",
+    "version": "1.1.18"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-102278",
+   "scope": {
+    "package": "brace-expansion",
+    "version": "1.1.18"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-102990",
+   "scope": {
+    "package": "basic-ftp",
+    "version": "5.3.1"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-106444",
+   "scope": {
+    "package": "handlebars",
+    "version": "4.7.9"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-106445",
+   "scope": {
+    "package": "handlebars",
+    "version": "4.7.9"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-106446",
+   "scope": {
+    "package": "handlebars",
+    "version": "4.7.9"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-109383",
+   "scope": {
+    "package": "undici",
+    "version": "5.29.0"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-109932",
+   "scope": {
+    "package": "undici",
+    "version": "5.29.0"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-110816",
+   "scope": {
+    "package": "qs",
+    "version": "6.15.3"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-111181",
+   "scope": {
+    "package": "body-parser",
+    "version": "1.20.6"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-111997",
+   "scope": {
+    "package": "ip-address",
+    "version": "10.4.0"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-113654",
+   "scope": {
+    "package": "sanitize-html",
+    "version": "1.4.2"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-113661",
+   "scope": {
+    "package": "sanitize-html",
+    "version": "1.4.2"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-113872",
+   "scope": {
+    "package": "multer",
+    "version": "2.4.0"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-114690",
+   "scope": {
+    "package": "gcc-14-base",
+    "version": "14.2.0-19"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "vuln",
+   "id": "CVE-2026-114690",
+   "scope": {
+    "package": "libgcc-s1",
+    "version": "14.2.0-19"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "vuln",
+   "id": "CVE-2026-114690",
+   "scope": {
+    "package": "libgomp1",
+    "version": "14.2.0-19"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "vuln",
+   "id": "CVE-2026-114690",
+   "scope": {
+    "package": "libstdc++6",
+    "version": "14.2.0-19"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-114691",
+   "scope": {
+    "package": "gcc-14-base",
+    "version": "14.2.0-19"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "vuln",
+   "id": "CVE-2026-114691",
+   "scope": {
+    "package": "libgcc-s1",
+    "version": "14.2.0-19"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "vuln",
+   "id": "CVE-2026-114691",
+   "scope": {
+    "package": "libgomp1",
+    "version": "14.2.0-19"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "vuln",
+   "id": "CVE-2026-114691",
+   "scope": {
+    "package": "libstdc++6",
+    "version": "14.2.0-19"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-11525",
+   "scope": {
+    "package": "undici",
+    "version": "5.29.0"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-115455",
+   "scope": {
+    "package": "gcc-14-base",
+    "version": "14.2.0-19"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "vuln",
+   "id": "CVE-2026-115455",
+   "scope": {
+    "package": "libgcc-s1",
+    "version": "14.2.0-19"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "vuln",
+   "id": "CVE-2026-115455",
+   "scope": {
+    "package": "libgomp1",
+    "version": "14.2.0-19"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "vuln",
+   "id": "CVE-2026-115455",
+   "scope": {
+    "package": "libstdc++6",
+    "version": "14.2.0-19"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-115456",
+   "scope": {
+    "package": "gcc-14-base",
+    "version": "14.2.0-19"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "vuln",
+   "id": "CVE-2026-115456",
+   "scope": {
+    "package": "libgcc-s1",
+    "version": "14.2.0-19"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "vuln",
+   "id": "CVE-2026-115456",
+   "scope": {
+    "package": "libgomp1",
+    "version": "14.2.0-19"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "vuln",
+   "id": "CVE-2026-115456",
+   "scope": {
+    "package": "libstdc++6",
+    "version": "14.2.0-19"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-121481",
+   "scope": {
+    "package": "libssl3t64",
+    "version": "3.5.10-1~deb13u1"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-12151",
+   "scope": {
+    "package": "undici",
+    "version": "5.29.0"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-125709",
+   "scope": {
+    "package": "gcc-14-base",
+    "version": "14.2.0-19"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "vuln",
+   "id": "CVE-2026-125709",
+   "scope": {
+    "package": "libgcc-s1",
+    "version": "14.2.0-19"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "vuln",
+   "id": "CVE-2026-125709",
+   "scope": {
+    "package": "libgomp1",
+    "version": "14.2.0-19"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "vuln",
+   "id": "CVE-2026-125709",
+   "scope": {
+    "package": "libstdc++6",
+    "version": "14.2.0-19"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-126345",
+   "scope": {
+    "package": "basic-ftp",
+    "version": "5.3.1"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-126346",
+   "scope": {
+    "package": "basic-ftp",
+    "version": "5.3.1"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-137200",
+   "scope": {
+    "package": "engine.io",
+    "version": "6.6.11"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-140009",
+   "scope": {
+    "package": "ws",
+    "version": "8.21.0"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-140118",
+   "scope": {
+    "package": "tar",
+    "version": "6.2.1"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-140119",
+   "scope": {
+    "package": "tar",
+    "version": "6.2.1"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-140229",
+   "scope": {
+    "package": "tar",
+    "version": "6.2.1"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-140230",
+   "scope": {
+    "package": "tar",
+    "version": "6.2.1"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-140231",
+   "scope": {
+    "package": "tar",
+    "version": "6.2.1"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-140234",
+   "scope": {
+    "package": "tar",
+    "version": "6.2.1"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-140236",
+   "scope": {
+    "package": "tar",
+    "version": "6.2.1"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-140238",
+   "scope": {
+    "package": "tar",
+    "version": "6.2.1"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-140239",
+   "scope": {
+    "package": "tar",
+    "version": "6.2.1"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-140240",
+   "scope": {
+    "package": "tar",
+    "version": "6.2.1"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-140244",
+   "scope": {
+    "package": "tar",
+    "version": "6.2.1"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-140246",
+   "scope": {
+    "package": "tar",
+    "version": "6.2.1"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-140247",
+   "scope": {
+    "package": "tar",
+    "version": "6.2.1"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-144291",
+   "scope": {
+    "package": "glob",
+    "version": "7.2.3"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-144306",
+   "scope": {
+    "package": "engine.io",
+    "version": "6.6.11"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-145112",
+   "scope": {
+    "package": "libc6",
+    "version": "2.41-12+deb13u6"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-146837",
+   "scope": {
+    "package": "libc6",
+    "version": "2.41-12+deb13u6"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-146838",
+   "scope": {
+    "package": "libc6",
+    "version": "2.41-12+deb13u6"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-148716",
+   "scope": {
+    "package": "libc6",
+    "version": "2.41-12+deb13u6"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-15157",
+   "scope": {
+    "package": "undici",
+    "version": "5.29.0"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-1525",
+   "scope": {
+    "package": "undici",
+    "version": "5.29.0"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-1526",
+   "scope": {
+    "package": "undici",
+    "version": "5.29.0"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-1527",
+   "scope": {
+    "package": "undici",
+    "version": "5.29.0"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-15603",
+   "scope": {
+    "package": "morgan",
+    "version": "1.11.0"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-16728",
+   "scope": {
+    "package": "undici",
+    "version": "5.29.0"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-16729",
+   "scope": {
+    "package": "undici",
+    "version": "5.29.0"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-17495",
+   "scope": {
+    "package": "moment",
+    "version": "2.30.1"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-18540",
+   "scope": {
+    "package": "undici",
+    "version": "5.29.0"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-19481",
+   "scope": {
+    "package": "@fastify/busboy",
+    "version": "2.1.1"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-22036",
+   "scope": {
+    "package": "undici",
+    "version": "5.29.0"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-2229",
+   "scope": {
+    "package": "undici",
+    "version": "5.29.0"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-23745",
+   "scope": {
+    "package": "tar",
+    "version": "6.2.1"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-23950",
+   "scope": {
+    "package": "tar",
+    "version": "6.2.1"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-24842",
+   "scope": {
+    "package": "tar",
+    "version": "6.2.1"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-26960",
+   "scope": {
+    "package": "tar",
+    "version": "6.2.1"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-27171",
+   "scope": {
+    "package": "zlib1g",
+    "version": "1:1.3.dfsg+really1.3.1-1+deb13u1"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-29786",
+   "scope": {
+    "package": "tar",
+    "version": "6.2.1"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-31802",
+   "scope": {
+    "package": "tar",
+    "version": "6.2.1"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-31808",
+   "scope": {
+    "package": "file-type",
+    "version": "16.5.4"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-3449",
+   "scope": {
+    "package": "@tootallnate/once",
+    "version": "1.1.2"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-41907",
+   "scope": {
+    "package": "uuid",
+    "version": "8.3.2"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-53655",
+   "scope": {
+    "package": "tar",
+    "version": "6.2.1"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-59871",
+   "scope": {
+    "package": "tar",
+    "version": "6.2.1"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-59873",
+   "scope": {
+    "package": "tar",
+    "version": "6.2.1"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-59874",
+   "scope": {
+    "package": "tar",
+    "version": "6.2.1"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-59875",
+   "scope": {
+    "package": "tar",
+    "version": "6.2.1"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-63670",
+   "scope": {
+    "package": "sanitize-html",
+    "version": "1.4.2"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-6733",
+   "scope": {
+    "package": "undici",
+    "version": "5.29.0"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-71851",
+   "scope": {
+    "package": "crypto-js",
+    "version": "3.3.0"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-73566",
+   "scope": {
+    "package": "tar",
+    "version": "6.2.1"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-74866",
+   "scope": {
+    "package": "@fastify/busboy",
+    "version": "2.1.1"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-82417",
+   "scope": {
+    "package": "qs",
+    "version": "6.15.3"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-82562",
+   "scope": {
+    "package": "qs",
+    "version": "6.15.3"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-84375",
+   "scope": {
+    "package": "js-yaml",
+    "version": "3.15.0"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-87018",
+   "scope": {
+    "package": "undici",
+    "version": "5.29.0"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-87776",
+   "scope": {
+    "package": "compression",
+    "version": "1.8.1"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-87859",
+   "scope": {
+    "package": "morgan",
+    "version": "1.11.0"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-90711",
+   "scope": {
+    "package": "proxy-addr",
+    "version": "2.0.7"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-95619",
+   "scope": {
+    "package": "gcc-14-base",
+    "version": "14.2.0-19"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "vuln",
+   "id": "CVE-2026-95619",
+   "scope": {
+    "package": "libgcc-s1",
+    "version": "14.2.0-19"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "vuln",
+   "id": "CVE-2026-95619",
+   "scope": {
+    "package": "libgomp1",
+    "version": "14.2.0-19"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "vuln",
+   "id": "CVE-2026-95619",
+   "scope": {
+    "package": "libstdc++6",
+    "version": "14.2.0-19"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-95690",
+   "scope": {
+    "package": "libssl3t64",
+    "version": "3.5.10-1~deb13u1"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "CVE-2026-9679",
+   "scope": {
+    "package": "undici",
+    "version": "5.29.0"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "GHSA-5mrr-rgp6-x4gr",
+   "scope": {
+    "package": "marsdb",
+    "version": "0.6.11"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "GHSA-5p4m-2wfm-xmqj",
+   "scope": {
+    "package": "js-yaml",
+    "version": "3.15.0"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "GHSA-gjcw-v447-2w7q",
+   "scope": {
+    "package": "jws",
+    "version": "0.2.6"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "GHSA-rvg8-pwq2-xj7q",
+   "scope": {
+    "package": "base64url",
+    "version": "0.0.6"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "NSWG-ECO-154",
+   "scope": {
+    "package": "sanitize-html",
+    "version": "1.4.2"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "NSWG-ECO-17",
+   "scope": {
+    "package": "jsonwebtoken",
+    "version": "0.1.0"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
+  },
+  {
+   "kind": "vuln",
+   "id": "NSWG-ECO-17",
+   "scope": {
+    "package": "jsonwebtoken",
+    "version": "0.4.0"
+   },
+   "owner": "secops",
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   },
   {
    "kind": "vuln",
    "id": "NSWG-ECO-428",
+   "scope": {
+    "package": "base64url",
+    "version": "0.0.6"
+   },
    "owner": "secops",
-   "reason": "Juice Shop intentional vulnerabilities (baseline, GitHub Actions run 49267812499)",
-   "expires": "2027-03-14T10:50:54Z"
+   "reason": "Juice Shop intentional vulnerabilities (baseline GitHub Actions run 49267812499)",
+   "expires": "2027-03-15T10:34:39Z"
   }
  ]
 }

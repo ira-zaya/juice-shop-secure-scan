@@ -4,12 +4,12 @@
 #   Gate 2 IaC + secrets ────┤
 #   Gate 3 Dependencies ─────┤
 #   Build ─► Gate 4 SBOM+SCA ┼─► Gate 5 Sign+verify ─► Policy gate (OPA) ─► Promote (pass only)
-#                                                                      └─► Report (always) ─► Dashboard (GitHub Pages)
+#                                                                      └─► Report (always) ─► Dashboard (artifact)
 #
 # Decision: pass -> image tagged :release, quarantine -> tagged :quarantine-<sha>,
 # fail -> workflow fails, image is never promoted.
 #
-# Hardening note: for production, pin every `uses:` to a full commit SHA.
+# Every `uses:` is pinned to a full commit SHA (tag in the trailing comment).
 
 name: DevSecOps supply-chain gate
 
@@ -47,8 +47,8 @@ jobs:
     name: "Gate 1 · SAST (Semgrep)"
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with: { python-version: "3.12" }
       # semgrep 1.97 imports pkg_resources, removed in setuptools 81
       - run: pip install --quiet "semgrep==${SEMGREP_VERSION}" "setuptools<81"
@@ -59,7 +59,7 @@ jobs:
             --exclude 'frontend/src/assets' --exclude 'test' --exclude 'data/static' \
           || [ -s semgrep.json ]
           jq '{findings: (.results|length), errors: (.errors|length)}' semgrep.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with: { name: report-sast, path: semgrep.json }
 
   # ------------------------------------------------------------------ Gate 2
@@ -67,14 +67,14 @@ jobs:
     name: "Gate 2 · IaC and secrets (Trivy)"
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: aquasecurity/setup-trivy@81e514348e19b6112ce2a7e3ecbafe19c1e1f567 # v0.3.1
         with: { version: "${{ env.TRIVY_VERSION }}" }
       - name: IaC misconfiguration scan (Dockerfile, compose, k8s)
         run: trivy config --format json --output trivy-iac.json .
       - name: Hard-coded secrets scan
         run: trivy fs --scanners secret --format json --output trivy-secrets.json .
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with: { name: report-iac, path: "trivy-*.json" }
 
   # ------------------------------------------------------------------ Gate 3
@@ -82,14 +82,18 @@ jobs:
     name: "Gate 3 · Dependency integrity (confusion, typosquatting)"
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with: { node-version: "22" }
-      - name: Resolve lockfiles without running install scripts
+      - name: Require committed lockfiles (fail closed)
+        # The image is built with `npm ci` from the same committed lockfile, so the
+        # dependency graph checked here is the graph installed into the image.
+        # A lockfile generated during the check would not be, so a missing one fails.
         run: |
           for dir in . frontend; do
             if [ ! -f "$dir/package-lock.json" ]; then
-              npm install --prefix "$dir" --package-lock-only --ignore-scripts --no-audit --no-fund --package-lock=true
+              echo "::error::$dir/package-lock.json is not committed; the build would resolve an unchecked dependency graph"
+              exit 1
             fi
           done
       - name: "Scenario S4/S5: inject supply-chain attack into manifest + lockfile (nothing is installed)"
@@ -102,7 +106,7 @@ jobs:
           python3 scripts/check_dependencies.py --project . --project frontend \
             --popular policy/popular-packages.txt --config policy/supply-chain.json \
             --out deps-report.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: report-deps
           path: |
@@ -118,7 +122,7 @@ jobs:
       image: ${{ steps.img.outputs.name }}
       digest: ${{ steps.build.outputs.digest }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: "Scenario S1: add Log4Shell-vulnerable library to the image"
         if: env.SCENARIO == 'vulnerable-lib'
         run: |
@@ -129,17 +133,23 @@ jobs:
           tail -3 Dockerfile
       - id: img
         run: echo "name=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
-      - uses: docker/setup-buildx-action@v3
-      - uses: docker/login-action@v3
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3.12.0
+      - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3.7.0
         with: { registry: ghcr.io, username: "${{ github.actor }}", password: "${{ secrets.GITHUB_TOKEN }}" }
       - id: build
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6.19.2
         with:
           context: .
           push: true
           provenance: false
           sbom: false
           tags: ${{ steps.img.outputs.name }}:sha-${{ github.sha }}-${{ env.SCENARIO }}
+          # Unique image config per run: a cached rebuild must never reuse the digest
+          # (and therefore the signatures) of an artifact produced by an earlier run.
+          labels: |
+            org.opencontainers.image.revision=${{ github.sha }}
+            io.github.run-id=${{ github.run_id }}
+            io.github.scenario=${{ env.SCENARIO }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
@@ -152,15 +162,15 @@ jobs:
     env:
       REF: ${{ needs.build.outputs.image }}@${{ needs.build.outputs.digest }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: docker/login-action@v3
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3.7.0
         with: { registry: ghcr.io, username: "${{ github.actor }}", password: "${{ secrets.GITHUB_TOKEN }}" }
       # download-* actions do not put the binary on PATH; use outputs.cmd
       - id: syft
-        uses: anchore/sbom-action/download-syft@v0
+        uses: anchore/sbom-action/download-syft@e22c389904149dbc22b58101806040fa8d37a610 # v0.24.0
         with: { syft-version: "${{ env.SYFT_VERSION }}" }
       - id: grype
-        uses: anchore/scan-action/download-grype@v6
+        uses: anchore/scan-action/download-grype@1638637db639e0ade3258b51db49a9a137574c3e # v6.5.1
         with: { grype-version: "${{ env.GRYPE_VERSION }}" }
       - uses: aquasecurity/setup-trivy@81e514348e19b6112ce2a7e3ecbafe19c1e1f567 # v0.3.1
         with: { version: "${{ env.TRIVY_VERSION }}" }
@@ -189,7 +199,7 @@ jobs:
           docker cp "$cid:/juice-shop/node_modules" ./image-node_modules
           docker rm "$cid"
           python3 scripts/image_inventory.py ./image-node_modules --out image-inventory.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: report-sbom-scan
           if-no-files-found: ignore
@@ -213,12 +223,12 @@ jobs:
       REF: ${{ needs.build.outputs.image }}@${{ needs.build.outputs.digest }}
       IDENTITY: https://github.com/${{ github.workflow_ref }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with: { name: report-sbom-scan }
-      - uses: docker/login-action@v3
+      - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3.7.0
         with: { registry: ghcr.io, username: "${{ github.actor }}", password: "${{ secrets.GITHUB_TOKEN }}" }
-      - uses: sigstore/cosign-installer@v3
+      - uses: sigstore/cosign-installer@398d4b0eeef1380460a10c8013a76f728fb906ac # v3.9.1
         with: { cosign-release: "${{ env.COSIGN_VERSION }}" }
 
       - name: Keyless signature (Fulcio certificate + Rekor log entry)
@@ -229,7 +239,7 @@ jobs:
         run: cosign attest --yes --type cyclonedx --predicate sbom.cdx.json "$REF"
       - name: SLSA build provenance
         if: env.SCENARIO != 'unsigned'
-        uses: actions/attest-build-provenance@v2
+        uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be # v2.4.0
         with:
           subject-name: ${{ env.IMAGE }}
           subject-digest: ${{ env.DIGEST }}
@@ -250,7 +260,7 @@ jobs:
                 --arg id "$IDENTITY" --arg iss "$OIDC_ISSUER" --arg ref "$REF" \
             '{signature_verified:$s, sbom_attestation_verified:$a, provenance_verified:$p,
               identity:$id, issuer:$iss, ref:$ref}' | tee signing.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: report-signing
           if-no-files-found: ignore
@@ -272,10 +282,10 @@ jobs:
       IMAGE: ${{ needs.build.outputs.image }}
       REF: ${{ needs.build.outputs.image }}@${{ needs.build.outputs.digest }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with: { path: reports, pattern: "report-*", merge-multiple: true }
-      - uses: open-policy-agent/setup-opa@v2
+      - uses: open-policy-agent/setup-opa@34a30e8a924d1b03ce2cf7abe97250bbb1f332b5 # v2.2.0
         with: { version: "${{ env.OPA_VERSION }}" }
       - name: Policy unit tests
         run: opa test policy/ -v
@@ -288,7 +298,7 @@ jobs:
           d=$(jq -r .decision decision.json)
           echo "decision=$d" >> "$GITHUB_OUTPUT"
           jq '{decision, metrics, deny: (.deny|length), review: (.review|length)}' decision.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with:
           name: audit-evidence
@@ -296,10 +306,10 @@ jobs:
             policy-input.json
             decision.json
             reports/
-      - uses: docker/login-action@v3
+      - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3.7.0
         if: steps.eval.outputs.decision == 'quarantine'
         with: { registry: ghcr.io, username: "${{ github.actor }}", password: "${{ secrets.GITHUB_TOKEN }}" }
-      - uses: docker/setup-buildx-action@v3
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3.12.0
         if: steps.eval.outputs.decision == 'quarantine'
       - name: Quarantine the image (held back, not promoted)
         if: steps.eval.outputs.decision == 'quarantine'
@@ -323,12 +333,12 @@ jobs:
       REF: ${{ needs.build.outputs.image }}@${{ needs.build.outputs.digest }}
       IDENTITY: https://github.com/${{ github.workflow_ref }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: docker/login-action@v3
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3.7.0
         with: { registry: ghcr.io, username: "${{ github.actor }}", password: "${{ secrets.GITHUB_TOKEN }}" }
-      - uses: sigstore/cosign-installer@v3
+      - uses: sigstore/cosign-installer@398d4b0eeef1380460a10c8013a76f728fb906ac # v3.9.1
         with: { cosign-release: "${{ env.COSIGN_VERSION }}" }
-      - uses: docker/setup-buildx-action@v3
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3.12.0
       - name: Re-verify signature and SBOM attestation at the promotion point
         run: |
           cosign verify --certificate-identity "$IDENTITY" --certificate-oidc-issuer "$OIDC_ISSUER" "$REF" > /dev/null
@@ -345,8 +355,8 @@ jobs:
     if: ${{ always() }}
     permissions: { contents: read, actions: read }
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         continue-on-error: true
         with: { name: audit-evidence, path: evidence }
       - name: Collect job timings and write summary
@@ -354,7 +364,7 @@ jobs:
         run: |
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs?per_page=100" > jobs.json
           python3 scripts/pipeline_metrics.py jobs.json evidence/decision.json --out metrics.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: metrics-${{ env.SCENARIO }}
           path: |
@@ -362,21 +372,19 @@ jobs:
             jobs.json
 
   # --------------------------------------------------------------- Dashboard
-  # Publishes the issues board to GitHub Pages with the evidence of the last
-  # 30 runs (every scenario). Needs Settings -> Pages -> Source: GitHub Actions.
-  # The Pages site is public: it shows Juice Shop findings, rule IDs and digests.
+  # Builds the issues board from the evidence of the last 30 runs (every
+  # scenario) and keeps it as a workflow artifact for repository members.
   dashboard:
-    name: "Dashboard · publish issues board (GitHub Pages)"
+    name: "Dashboard · build issues board (artifact, not published)"
     runs-on: ubuntu-24.04
     needs: [report]
     if: ${{ always() && github.ref_name == github.event.repository.default_branch }}
-    permissions: { contents: read, actions: read, pages: write, id-token: write }
-    concurrency: { group: pages-dashboard, cancel-in-progress: false }
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+    # Read-only: the board contains vulnerability details and secret locations,
+    # so it is kept as a workflow artifact visible only to repository members,
+    # not published to a public GitHub Pages site. No id-token / pages scope.
+    permissions: { contents: read, actions: read }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Collect evidence of recent runs
         env: { GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}" }
         run: |
@@ -388,8 +396,5 @@ jobs:
             gh run download "$id" -p 'metrics-*' -D "evidence/$id/metrics" 2>/dev/null || true
           done
           python3 scripts/build_dashboard_data.py evidence --site site --dashboard dashboard/index.html
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with: { path: site }
-      - id: deploy
-        uses: actions/deploy-pages@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with: { name: issues-board, path: site, retention-days: 30 }
